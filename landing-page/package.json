@@ -1,0 +1,33 @@
+{
+  "name": "landing-page",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.2",
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/sitemap": "^3.7.0",
+    "@libsql/client": "^0.17.0",
+    "@react-email/components": "^0.0.35",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tailwindcss/vite": "^4.2.1",
+    "astro": "^5.17.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-email": "~3.0.7",
+    "resend": "^4.5.2",
+    "stripe": "^20.3.1",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.1",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1"
+  }
+}
