@@ -1,0 +1,275 @@
+---
+// Download interstitial — fires ad conversion pixels client-side, then redirects to GitHub Releases.
+// The /api/download endpoint handles server-side event tracking.
+
+const googleAdsId = import.meta.env.GOOGLE_ADS_ID || '';
+const googleAdsConversionLabel = import.meta.env.GOOGLE_ADS_CONVERSION_LABEL || '';
+const metaPixelId = import.meta.env.META_PIXEL_ID || '';
+const linkedinPartnerId = import.meta.env.LINKEDIN_PARTNER_ID || '';
+const bingUetId = import.meta.env.BING_UET_ID || '';
+const redditPixelId = import.meta.env.REDDIT_PIXEL_ID || '';
+const twitterPixelId = import.meta.env.TWITTER_PIXEL_ID || '';
+---
+
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloading Whisper Desk...</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #030712;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+    .background-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: rgba(124, 58, 237, 0.15);
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+    }
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      background: rgba(9, 9, 11, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      min-width: 380px;
+      max-width: 480px;
+    }
+    .spinner-ring {
+      width: 60px; height: 60px;
+      border: 3px solid rgba(255,255,255,0.05);
+      border-top-color: #8b5cf6;
+      border-radius: 50%;
+      animation: spin 1s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.025em;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+    a {
+      color: #a78bfa;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #c4b5fd;
+      text-decoration: underline;
+    }
+    /* Email card styles */
+    #email-card {
+      text-align: center;
+    }
+    .card-label {
+      color: #e8a04d;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px;
+      letter-spacing: -0.025em;
+    }
+    .card-desc {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    #email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .email-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .email-input:focus {
+      border-color: rgba(232,160,77,0.5);
+    }
+    .btn-primary {
+      background: #e8a04d;
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      transition: opacity 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-skip {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+    .btn-skip:hover { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="container">
+    <!-- Email capture card — shown first, hides on submit/skip -->
+    <div id="email-card">
+      <p class="card-label">Get tips during your trial</p>
+      <h2 class="card-title">8 features most people miss</h2>
+      <p class="card-desc">We'll send you a short email every few days showing off what Whisper Desk can really do.</p>
+      <form id="email-form" onsubmit="return false">
+        <input
+          type="email"
+          id="email-input"
+          placeholder="your@email.com"
+          autocomplete="email"
+          class="email-input"
+        />
+        <button type="submit" id="notify-btn" class="btn-primary">Send me tips</button>
+      </form>
+      <button id="skip-btn" class="btn-skip">Skip &rarr;</button>
+    </div>
+
+    <!-- Download spinner — hidden until email step is done -->
+    <div id="download-card" style="display:none">
+      <div class="spinner-ring"></div>
+      <h1>Secure Download Starting</h1>
+      <p>
+        If it doesn't start automatically, <a href="/api/download" id="manual-link">click here</a>.
+      </p>
+    </div>
+  </div>
+
+  <script define:vars={{ googleAdsId, googleAdsConversionLabel, metaPixelId, linkedinPartnerId, bingUetId, redditPixelId, twitterPixelId }}>
+    // 400ms here + 800ms inside showDownloadAndRedirect = 1200ms total (same as original)
+    var downloadTimer = setTimeout(startDownload, 400);
+
+    var emailInput = document.getElementById('email-input');
+    var emailForm = document.getElementById('email-form');
+    var emailCard = document.getElementById('email-card');
+    var downloadCard = document.getElementById('download-card');
+    var skipBtn = document.getElementById('skip-btn');
+
+    // Cancel auto-redirect when user focuses email field
+    emailInput.addEventListener('focus', function() {
+      clearTimeout(downloadTimer);
+      downloadTimer = null;
+    });
+
+    // Skip: trigger download immediately
+    skipBtn.addEventListener('click', function() {
+      clearTimeout(downloadTimer);
+      showDownloadAndRedirect();
+    });
+
+    // Submit: POST to subscribe, then redirect
+    emailForm.addEventListener('submit', async function() {
+      clearTimeout(downloadTimer);
+      var email = emailInput.value.trim();
+      if (email) {
+        try {
+          await fetch('/api/email/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, source: 'web' }),
+          });
+        } catch (e) {
+          // Silent failure — don't block download
+        }
+      }
+      showDownloadAndRedirect();
+    });
+
+    function showDownloadAndRedirect() {
+      emailCard.style.display = 'none';
+      downloadCard.style.display = 'block';
+
+      // ── Ad pixel firing (preserved from original download.astro) ──────────
+      if (googleAdsId && googleAdsConversionLabel && typeof gtag !== 'undefined') {
+        gtag('event', 'conversion', { send_to: googleAdsId + '/' + googleAdsConversionLabel });
+      }
+      if (metaPixelId && typeof fbq !== 'undefined') {
+        fbq('track', 'Lead');
+      }
+      if (linkedinPartnerId && typeof window.lintrk !== 'undefined') {
+        window.lintrk('track', { conversion_id: linkedinPartnerId });
+      }
+      if (bingUetId && typeof window.uetq !== 'undefined') {
+        window.uetq = window.uetq || [];
+        window.uetq.push('event', 'download', {});
+      }
+      // ── End pixel firing ──────────────────────────────────────────────────
+
+      setTimeout(function() {
+        window.location.href = '/api/download';
+      }, 800);
+    }
+
+    function startDownload() {
+      // Auto-fired only if user never focused the email input
+      showDownloadAndRedirect();
+    }
+  </script>
+</body>
+</html>
