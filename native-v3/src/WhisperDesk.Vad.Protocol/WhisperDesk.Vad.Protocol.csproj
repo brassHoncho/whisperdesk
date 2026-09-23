@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WhisperDesk.Core" />
+    <InternalsVisibleTo Include="WhisperDesk.Vad" />
+    <InternalsVisibleTo Include="WhisperDesk.VadHost" />
+    <InternalsVisibleTo Include="WhisperDesk.Core.Tests" />
+    <InternalsVisibleTo Include="WhisperDesk.Vad.Tests" />
+    <InternalsVisibleTo Include="WhisperDesk.VadHost.Tests" />
+    <InternalsVisibleTo Include="WhisperDesk.VadClient.Tests" />
+  </ItemGroup>
+</Project>

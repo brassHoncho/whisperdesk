@@ -1,0 +1,4 @@
+# This artifact receipt is copied and verified byte-for-byte.
+runtime-receipt.json -text
+# Preserve hash-pinned upstream formatting and manifest bytes, including CRLF.
+supplemental/** -text -whitespace

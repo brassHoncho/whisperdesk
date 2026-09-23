@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WhisperDesk.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WhisperDesk.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

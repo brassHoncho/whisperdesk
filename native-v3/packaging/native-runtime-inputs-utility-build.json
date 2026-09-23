@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "profile": "speech-cpu-v1",
+  "architecture": "x64",
+  "components": {
+    "speech_host": {
+      "name": "WhisperDesk speech-host",
+      "source_commit": "4b45b53b36a000d8b80c3fe305bfa2b86022ba49",
+      "source_tree_sha256": "7ac17b702aea85c4f07be28c10f5de073159113939bd700c715f89e91a2c7826",
+      "compiler": {
+        "name": "Microsoft C/C++ Optimizing Compiler",
+        "version": "19.51.36257",
+        "target_architecture": "x64"
+      },
+      "build_flags": [
+        "/nologo",
+        "/std:c++20",
+        "/EHsc",
+        "/utf-8",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MT"
+      ],
+      "headers": [
+        {
+          "name": "nlohmann-json",
+          "version": "3.12.0",
+          "workspace_source": ".tools/nlohmann-json-3.12.0/json.hpp",
+          "bytes": 953436,
+          "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+        },
+        {
+          "name": "nemo-speech-asr",
+          "version": "v0.1.0",
+          "workspace_source": ".tools/nemo-cpu/include/nemo_speech/asr.h",
+          "bytes": 12951,
+          "sha256": "b1b07474fafd0bb7d0acc05d3190253255056f826733664c84b0f9fbe25a6c6b"
+        }
+      ],
+      "notice_destinations": [
+        "Runtime/speech-cpu/notices/nlohmann-json-LICENSE.MIT",
+        "Runtime/speech-cpu/notices/nlohmann-json.md"
+      ]
+    },
+    "vendor_runtime": {
+      "name": "NVIDIA NeMo-Speech.cpp",
+      "version": "v0.1.0",
+      "release_asset": "nemo-speech-0.1.0-windows-x86_64-cpu.zip",
+      "release_asset_bytes": 4730421,
+      "release_asset_sha256": "5e4ea81046012edcd77fd8848de8eefb5a4ba38cc26f52eb544ab184695a75d6",
+      "release_url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.1.0/nemo-speech-0.1.0-windows-x86_64-cpu.zip",
+      "upstream_revision": null,
+      "compiler": null,
+      "notice_destinations": [
+        "Runtime/speech-cpu/notices/nemo-speech/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/NOTICE",
+        "Runtime/speech-cpu/notices/nemo-speech/THIRD_PARTY_NOTICES.md",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/cpp-httplib/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/ggml/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/llama.cpp/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/miniaudio/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/abseil/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/protobuf/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/sentencepiece/LICENSE",
+        "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/utf8-range/LICENSE"
+      ]
+    }
+  },
+  "files": [
+    {
+      "role": "host",
+      "source": "native-v3/artifacts/speech/bridge-898d7301fe58426890d38f59522e37ba/speech-host.exe",
+      "destination": "Runtime/speech-cpu/speech-host.exe",
+      "bytes": 400896,
+      "sha256": "7bdbe9a551b160fd12008ce526dc50324619749efdde5ec3551732851e4c86a0"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/nemo_speech_asr_c.dll",
+      "destination": "Runtime/speech-cpu/runtime/nemo_speech_asr_c.dll",
+      "bytes": 55808,
+      "sha256": "04ab1fd4a4611dfb7350f385aa6bc1e0d3a6a71abbcb61582ebf7d17c3c31c8d"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/nemo_speech_asr.dll",
+      "destination": "Runtime/speech-cpu/runtime/nemo_speech_asr.dll",
+      "bytes": 4117504,
+      "sha256": "914e2aaadf8da172322ae6fb3192674be61d336c972dda757427eb4b52a50921"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/ggml.dll",
+      "destination": "Runtime/speech-cpu/runtime/ggml.dll",
+      "bytes": 67072,
+      "sha256": "1a3837c8db2ad0563e25bca40c5fd250c987996186ffd67d65a71012cfa210b6"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/ggml-base.dll",
+      "destination": "Runtime/speech-cpu/runtime/ggml-base.dll",
+      "bytes": 623616,
+      "sha256": "a1148022146c85684938ef2a9d03f1361a069c66c2f1dede803fd504a9aaecb4"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/ggml-cpu.dll",
+      "destination": "Runtime/speech-cpu/runtime/ggml-cpu.dll",
+      "bytes": 785408,
+      "sha256": "c25a1b5d80081b12961d579086aaeb006f7a142bf57bf118c95d2b48b529d98a"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/msvcp140.dll",
+      "destination": "Runtime/speech-cpu/runtime/msvcp140.dll",
+      "bytes": 557728,
+      "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/vcruntime140.dll",
+      "destination": "Runtime/speech-cpu/runtime/vcruntime140.dll",
+      "bytes": 124544,
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/vcruntime140_1.dll",
+      "destination": "Runtime/speech-cpu/runtime/vcruntime140_1.dll",
+      "bytes": 49792,
+      "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+    },
+    {
+      "role": "runtime",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/runtime/vcomp140.dll",
+      "destination": "Runtime/speech-cpu/runtime/vcomp140.dll",
+      "bytes": 212920,
+      "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/bridge-898d7301fe58426890d38f59522e37ba/nlohmann-json-LICENSE.MIT",
+      "destination": "Runtime/speech-cpu/notices/nlohmann-json-LICENSE.MIT",
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/bridge-898d7301fe58426890d38f59522e37ba/nlohmann-json.md",
+      "destination": "Runtime/speech-cpu/notices/nlohmann-json.md",
+      "bytes": 832,
+      "sha256": "0b4da141c36612b51f934ed01a6aa684324d91fb3c9d4ebabb74e0677854ddda"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/LICENSE",
+      "bytes": 12454,
+      "sha256": "6eb0d1526ef4d4e4f5516c6d679eb148aefc36d0d2df9d9cc1fa048fa287963c"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/NOTICE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/NOTICE",
+      "bytes": 239,
+      "sha256": "0f55f591903fe80a07f8b1331029983b2b9f460967ccfb8dbe60f958958bec25"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/THIRD_PARTY_NOTICES.md",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/THIRD_PARTY_NOTICES.md",
+      "bytes": 9399,
+      "sha256": "ab6332bcc1e2f64155eb5c8523faed68cc7adb9c63413d07ed1ad8fd5da57664"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/cpp-httplib/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/cpp-httplib/LICENSE",
+      "bytes": 1097,
+      "sha256": "bb546eae5924d8ee842e0e567e6d533c5824bdebccf605f99a5b3429034e6697"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/ggml/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/ggml/LICENSE",
+      "bytes": 1099,
+      "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/llama.cpp/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/llama.cpp/LICENSE",
+      "bytes": 1099,
+      "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/miniaudio/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/miniaudio/LICENSE",
+      "bytes": 2645,
+      "sha256": "85c4a6fe037f937d5cd3328e1630ec7c0a3338ac639dca9a4face955be9a71db"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/vcpkg/abseil/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/abseil/LICENSE",
+      "bytes": 11361,
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/vcpkg/protobuf/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/protobuf/LICENSE",
+      "bytes": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/vcpkg/sentencepiece/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/sentencepiece/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/artifacts/speech/build-aa008cca8ee348dda7caf1754623f558/upstream-share/licenses/nemo-speech/third_party/vcpkg/utf8-range/LICENSE",
+      "destination": "Runtime/speech-cpu/notices/nemo-speech/third_party/vcpkg/utf8-range/LICENSE",
+      "bytes": 1091,
+      "sha256": "02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074"
+    },
+    {
+      "role": "notice",
+      "source": "native-v3/docs/THIRD_PARTY_NOTICES_OFFLINE_LICENSING.md",
+      "destination": "Notices/THIRD_PARTY_NOTICES_OFFLINE_LICENSING.md",
+      "bytes": 7316,
+      "sha256": "3de8f2c1b4d028e727dfb2cb834a5fcb96f869d4fe492f4ad3a28d02bedd0842"
+    }
+  ],
+  "offline_licensing": {
+    "notice_destination": "Notices/THIRD_PARTY_NOTICES_OFFLINE_LICENSING.md",
+    "dependencies": [
+      {
+        "name": "NSec.Cryptography",
+        "version": "26.4.0",
+        "package_path": "NSec.Cryptography.dll",
+        "bytes": 111104,
+        "sha256": "e13a3f375f153c48a8220c29dd83827462a80099537c9e43b10d9aaad2176d6b"
+      },
+      {
+        "name": "libsodium",
+        "version": "1.0.22",
+        "package_path": "libsodium.dll",
+        "bytes": 462848,
+        "sha256": "64a1f143868309069f0a0a3c8141c0853c4f17243ddf734e92b11c5411739771"
+      }
+    ]
+  }
+}

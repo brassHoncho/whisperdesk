@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "source_commit": "8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "source_tree": ".tools/harper-v2.6.0/distribution-evidence/source-8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "files": [
+    {
+      "source_path": "harper-core/dictionary.dict",
+      "bytes": 786376,
+      "sha256": "B13AB5EF9970F8CBA8193FE3465EAC116A1C1CC4CBF999ED1CF561BB1D710405",
+      "embedding_reference": "harper-core/src/spell/mutable_dictionary.rs:33-35"
+    },
+    {
+      "source_path": "harper-core/annotations.json",
+      "bytes": 17315,
+      "sha256": "5ABC304BCC4F440B320D38952CDB344C8AA34B8899BA03C5B97553C98727082A",
+      "embedding_reference": "harper-core/src/spell/mutable_dictionary.rs:33-35"
+    },
+    {
+      "source_path": "harper-thesaurus/thesaurus.txt",
+      "bytes": 24822771,
+      "sha256": "9D41A6BF1C48F17E4125017E399C713FDAC66138682E2FE90512E5FB0102541B",
+      "embedding_reference": "harper-thesaurus/build.rs:8-17"
+    },
+    {
+      "source_path": "harper-thesaurus/word-freq.txt",
+      "bytes": 185520,
+      "sha256": "EB07D8DD4F1A2FCE1DBBEEDB5AFAE06CED8554A52A36D06BFA9336603B6B56C4",
+      "embedding_reference": "harper-thesaurus/src/thesaurus.rs:8-10,18-25"
+    },
+    {
+      "source_path": "harper-brill/trained_tagger_model.json",
+      "bytes": 659686,
+      "sha256": "21B1D58967AAA40E6AB29444207DE8E6F1CE3D2DE335796B3EC9B90BAFE3F0B4",
+      "embedding_reference": "harper-brill/src/lib.rs:9-15"
+    },
+    {
+      "source_path": "harper-brill/trained_chunker_model.json",
+      "bytes": 52717,
+      "sha256": "3668F3A875D853B9A518848A52F3638BEEB72D0C0DCF8259865A0AA4E77E43A3",
+      "embedding_reference": "harper-brill/src/lib.rs:24-30"
+    },
+    {
+      "source_path": "harper-brill/finished_chunker/vocab.json",
+      "bytes": 627993,
+      "sha256": "AA91405AD238F0409BF625FB39067406C006CBF92E09CF2CB29F92FCE9D00E5E",
+      "embedding_reference": "harper-brill/src/lib.rs:39-40"
+    },
+    {
+      "source_path": "harper-brill/finished_chunker/model.mpk",
+      "bytes": 806312,
+      "sha256": "4CF349BD091F12E2F8904F6C13036E8E054238854ED5471650E666AE1F3D1CC1",
+      "embedding_reference": "harper-brill/src/lib.rs:39-48"
+    }
+  ],
+  "embedding_evidence": [
+    "harper-core/src/spell/mutable_dictionary.rs:33-35 includes dictionary.dict and annotations.json at compile time.",
+    "harper-brill/src/lib.rs:9,24,39-40 includes all four Brill/chunker model files at compile time; harper-core/src/document.rs:178-179 invokes burn_chunker and brill_tagger.",
+    "harper-core/Cargo.toml:33-34 and 56-58 declare non-optional harper-brill and default thesaurus; harper-thesaurus/build.rs:8-27 compresses thesaurus.txt; harper-thesaurus/src/thesaurus.rs:8-10 embeds compressed thesaurus and word-freq.txt."
+  ],
+  "declared_package_license": "Apache-2.0",
+  "data_provenance_status": "unresolved",
+  "notice_closure": "pending",
+  "distribution_ready": false,
+  "limitations": "Source inspection identifies embedded inputs and package metadata but does not prove source-to-binary linkage or independent training-dataset provenance/license."
+}

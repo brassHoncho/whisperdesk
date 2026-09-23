@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows10.0.26100.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup><PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" /><PackageReference Include="xunit" Version="2.9.3" /><PackageReference Include="xunit.runner.visualstudio" Version="3.1.5"><PrivateAssets>all</PrivateAssets></PackageReference></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/WhisperDesk.Windows/WhisperDesk.Windows.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/WhisperDesk.App/NativeAppSession.cs" Link="App/NativeAppSession.cs" />
+    <Compile Include="../../src/WhisperDesk.App/NativeExitFlow.cs" Link="App/NativeExitFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/NativeSettingsVisibility.cs" Link="App/NativeSettingsVisibility.cs" />
+    <Compile Include="../../src/WhisperDesk.App/NativeStartupFlow.cs" Link="App/NativeStartupFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/NativeRecordingState.cs" Link="App/NativeRecordingState.cs" />
+    <Compile Include="../../src/WhisperDesk.App/RightCtrlAppFlow.cs" Link="App/RightCtrlAppFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/RecorderVadAppFlow.cs" Link="App/RecorderVadAppFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/InsertionPreviewLaunch.cs" Link="App/InsertionPreviewLaunch.cs" />
+    <Compile Include="../../src/WhisperDesk.App/LegacyPreferencesImportAppFlow.cs" Link="App/LegacyPreferencesImportAppFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/LegacyPreferencesImportController.cs" Link="App/LegacyPreferencesImportController.cs" />
+    <Compile Include="../../src/WhisperDesk.App/DataOperationReservation.cs" Link="App/DataOperationReservation.cs" />
+    <Compile Include="../../src/WhisperDesk.App/DataOperationCompletion.cs" Link="App/DataOperationCompletion.cs" />
+    <Compile Include="../../src/WhisperDesk.App/LegacyImportPreviewSession.cs" Link="App/LegacyImportPreviewSession.cs" />
+    <Compile Include="../../src/WhisperDesk.App/LegacyImportConsumerReconciler.cs" Link="App/LegacyImportConsumerReconciler.cs" />
+    <Compile Include="../../src/WhisperDesk.App/LegacyImportWorkflow.cs" Link="App/LegacyImportWorkflow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/RecoveryInboxFlow.cs" Link="App/RecoveryInboxFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/HistoryBrowserFlow.cs" Link="App/HistoryBrowserFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/GrammarInsertionAppFlow.cs" Link="App/GrammarInsertionAppFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/RecorderWaveformState.cs" Link="App/RecorderWaveformState.cs" />
+    <Compile Include="../../src/WhisperDesk.App/RecorderIndicatorState.cs" Link="App/RecorderIndicatorState.cs" />
+    <Compile Include="../../src/WhisperDesk.App/CurrentRecoveryPresentation.cs" Link="App/CurrentRecoveryPresentation.cs" />
+    <Compile Include="../../src/WhisperDesk.App/ClipboardPaletteFlow.cs" Link="App/ClipboardPaletteFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/PaletteInsertionSession.cs" Link="App/PaletteInsertionSession.cs" />
+    <Compile Include="../../src/WhisperDesk.App/ResidentActivationFlow.cs" Link="App/ResidentActivationFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/ResidentInstanceIdentity.cs" Link="App/ResidentInstanceIdentity.cs" />
+    <Compile Include="../../src/WhisperDesk.App/SmokeOptions.cs" Link="App/SmokeOptions.cs" />
+  </ItemGroup>
+</Project>

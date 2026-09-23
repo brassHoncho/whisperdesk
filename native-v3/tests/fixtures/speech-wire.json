@@ -1,0 +1,87 @@
+[
+  {
+    "name": "hello",
+    "valid": true,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "duplicate escaped",
+    "valid": false,
+    "wire": "{\"version\":1,\"ver\\u0073ion\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "floating version",
+    "valid": false,
+    "wire": "{\"version\":1.0,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "wrong version",
+    "valid": false,
+    "wire": "{\"version\":2,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "overflow",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":9223372036854775808,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "negative identifier",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":-1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "unknown field",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":{\"secret\":1}}"
+  },
+  {
+    "name": "missing field",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"type\":\"hello\",\"payload\":{}}"
+  },
+  {
+    "name": "unknown type",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"future\",\"payload\":{}}"
+  },
+  {
+    "name": "unpaired surrogate",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":\"123456789012345678901234567890ab\",\"type\":\"partial\",\"payload\":{\"text\":\"\\ud800\"}}"
+  },
+  {
+    "name": "reversed surrogate",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":\"123456789012345678901234567890ab\",\"type\":\"partial\",\"payload\":{\"text\":\"\\udc00\\ud800\"}}"
+  },
+  {
+    "name": "unicode partial",
+    "valid": true,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":\"123456789012345678901234567890ab\",\"type\":\"partial\",\"payload\":{\"text\":\"\\ud83d\\ude00\"}}"
+  },
+  {
+    "name": "noncanonical base64",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":\"123456789012345678901234567890ab\",\"type\":\"audio\",\"payload\":{\"sequence\":0,\"sampleOffset\":0,\"pcm\":\"AAB=\"}}"
+  },
+  {
+    "name": "audio",
+    "valid": true,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":\"123456789012345678901234567890ab\",\"type\":\"audio\",\"payload\":{\"sequence\":0,\"sampleOffset\":0,\"pcm\":\"AAA=\"}}"
+  },
+  {
+    "name": "nesting",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"hello\",\"payload\":[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]}"
+  },
+  {
+    "name": "null backend",
+    "valid": true,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"helloAck\",\"payload\":{\"runtimeArchive\":\"nemo-cpu-0.1.0\",\"actualBackend\":null}}"
+  },
+  {
+    "name": "fabricated backend",
+    "valid": false,
+    "wire": "{\"version\":1,\"requestId\":1,\"sessionId\":null,\"type\":\"helloAck\",\"payload\":{\"runtimeArchive\":\"nemo-cpu-0.1.0\",\"actualBackend\":\"cpu\"}}"
+  }
+]

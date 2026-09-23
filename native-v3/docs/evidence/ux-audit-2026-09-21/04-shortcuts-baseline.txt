@@ -1,0 +1,71 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					117 pane ID: SettingsScrollViewer
+						118 text Shortcuts ID: SettingsPageTitle
+						119 edit (settable, string) Find a setting ID: SettingsSearchBox
+							120 text Find a setting
+						121 text Search looks only at setting names and descriptions on this device.
+						122 check box (disabled) Enable global recording shortcut ID: HotkeyBox
+						123 edit (disabled, settable, string) Recording shortcut Value: f9 ID: HotkeyChordBox
+							124 text Recording shortcut
+						125 combo box (disabled) Shortcut behavior ID: HotkeyModeBox
+						126 button (disabled) Save shortcut ID: SaveHotkeyButton
+						127 text Supported keys: A–Z, 0–9, Space, arrows, Home, End, PageUp, PageDown, Insert, Delete, F1–F11, and F13–F24. Include Ctrl or Alt.
+						128 text Right Ctrl hold (advanced)
+						129 check box (disabled) Enable Right Ctrl hold ID: RightCtrlHoldBox
+						130 text Hold Right Ctrl alone to dictate. Release to finish. Pressing another key cancels dictation; Ctrl combinations keep working. Release Right Ctrl once after enabling or resuming to arm it. A hold cancels after 30 minutes.
+						131 text WhisperDesk does not log typed text or synthesize keys.
+						132 button (disabled) Save preference ID: SaveRightCtrlButton
+						133 button Disable now ID: DisableRightCtrlButton
+						134 text Right Ctrl hold status ID: RightCtrlStatusText
+						135 text Clipboard palette
+						136 check box (disabled) Enable clipboard palette shortcut ID: PaletteShortcutEnabledBox
+						137 edit (disabled, settable, string) Palette shortcut Value: Ctrl+Alt+V ID: PaletteShortcutChordBox
+							138 text Palette shortcut
+						139 text Opens saved transcriptions and snippets. Choose Copy, or Apply when a supported field is available. This does not monitor the system clipboard. Choose a combination different from your recording shortcut.
+						140 button (disabled) Save palette shortcut ID: SavePaletteShortcutButton
+						141 text Ctrl+Alt+V opens the clipboard palette. Release the keys before typing or pressing Enter to copy. ID: PaletteShortcutStatusText
+						142 text Files stay local. Automatic insertion remains unavailable unless its reviewed local runtime components are present and ready.
+						143 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+Ctrl+Alt+V
+```

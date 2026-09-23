@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "deliveryChannel": "engineering-preview",
+  "profile": "vad-dev-preview-v1",
+  "architecture": "x64",
+  "sourceLayout": "WhisperDesk.VadPreview",
+  "sourceAcceptanceRevision": "d78e019172247a50378ea27193e2250d031f6572",
+  "buildBaseRevision": "d78e019172247a50378ea27193e2250d031f6572",
+  "independentReviewSha256": "8defe293bf80ab5b374ea13396224e212e5c6546922a251194525dae06aee783",
+  "provenance": {
+    "recipeId": "task-16e3p2c1-publish-stage-v1",
+    "evidenceDocument": "task-16e3p2c1-provenance.md",
+    "evidenceSha256": "52fcb6e9a99687c79a7a6f2eb89f3726c8ede9cae5b06b9bcd2044cd319eb9da",
+    "sdkVersion": "10.0.401",
+    "compilerFingerprint": "89c788f615634094cc441593d167d9fba9a9f049a5d1ddea87d4fde222d6f42c",
+    "dotnetRuntimeVersion": "10.0.12",
+    "onnxRuntimeVersion": "1.30.0",
+    "tensorsVersion": "9.0.0"
+  },
+  "manifest": {
+    "resourceName": "WhisperDesk.Core.VadCatalog.vad-dev-preview-v1.manifest.json",
+    "bytes": 38626,
+    "sha256": "248a8292fa335d1d349187dd6a379b72ae42bbc4facc7d0239a72934113356a0",
+    "entryCount": 207,
+    "payloadBytes": 101244952
+  }
+}

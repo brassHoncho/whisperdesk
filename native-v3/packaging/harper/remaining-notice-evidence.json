@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source_commit": "8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "missing_notice_packages": [
+    "harper-tree-sitter-dart 0.0.5",
+    "mac 0.1.1",
+    "tree-sitter-groovy 0.1.2"
+  ],
+  "tree_checks": [
+    {
+      "url": "https://api.github.com/repos/elijah-potter/harper-tree-sitter-dart/git/trees/e5b7c62c9fae575ff6de22226d91eab417d1f961?recursive=1",
+      "response_sha256": "703658DCDD4E1598E7258B536960BCB7A11F55C1115546318057089D2DEA85AD",
+      "response_bytes": 4699,
+      "commit": "e5b7c62c9fae575ff6de22226d91eab417d1f961",
+      "truncated": false,
+      "entry_count": 15,
+      "notice_named_paths": [],
+      "observation": "Complete commit tree contains no license/notice/copying/copyright-named paths. This is not a review of license statements within source or README content."
+    },
+    {
+      "url": "https://api.github.com/repos/amaanq/tree-sitter-groovy/git/trees/70efb0b9b50f95bcbd89dcfd42b275e0304e10cf?recursive=1",
+      "response_sha256": "E4B2A3F9E44530F631CD83DB25348A43FE44A620D6A318119D512A70CFC07744",
+      "response_bytes": 25316,
+      "commit": "70efb0b9b50f95bcbd89dcfd42b275e0304e10cf",
+      "truncated": false,
+      "entry_count": 86,
+      "notice_named_paths": [],
+      "observation": "Complete commit tree contains no license/notice/copying/copyright-named paths. This is not a review of license statements within source or README content."
+    }
+  ],
+  "mac_observation": "Checksum-verified mac 0.1.1 archive has no license text or .cargo_vcs_info.json. An immutable corresponding upstream revision has not been established.",
+  "notice_closure": "pending",
+  "distribution_ready": false
+}

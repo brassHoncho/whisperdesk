@@ -1,0 +1,103 @@
+{
+  "captured_build": "build-25476cf8ee10468da762e10700251d91",
+  "new_unlaunched_build": "build-f1204105d3764cab80a1a719c15c06f9",
+  "source": "Current audit run, Windows Computer Use; exact screenshot payloads saved without re-encoding",
+  "screenshots": [
+    {
+      "file": "01-history-recovery-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 68450,
+      "width": 989,
+      "height": 714,
+      "sha256": "ca6adc5d1d180ad55efbe5fb34ff414e3a7fbefd35d10b17f797a26fc68faad4"
+    },
+    {
+      "file": "02-audio-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 69686,
+      "width": 989,
+      "height": 714,
+      "sha256": "919588b3d43ba1e89e971ceb79cf30dc0076422c238df2e7d2edcee8290c6ee5"
+    },
+    {
+      "file": "03-speech-models-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 57418,
+      "width": 989,
+      "height": 714,
+      "sha256": "e785954c09d144857bb7f1352dd47085c694f599e4f7af7ad4c67d66b9b534a6"
+    },
+    {
+      "file": "04-shortcuts-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 76230,
+      "width": 989,
+      "height": 714,
+      "sha256": "961f73b61b7798afa3099f37b480bfed48ba33ad779862ae649328da14b1113e"
+    },
+    {
+      "file": "05-output-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 83235,
+      "width": 989,
+      "height": 714,
+      "sha256": "173e55711ba53335ddda42b655bc623c94ff54d7d1721b9d2405a2ca2309e2ac"
+    },
+    {
+      "file": "06-appearance-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 54637,
+      "width": 989,
+      "height": 714,
+      "sha256": "cef9aa6d4825884a3f3fe196c3a19503347ca7e5bae5104f71e4ae89b08dc3ae"
+    },
+    {
+      "file": "07-advanced-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 63251,
+      "width": 989,
+      "height": 714,
+      "sha256": "c9a13c2cc7e8b6a5d9c222d019f54ecf1bd84c2aa8c205a04d7523833dcc6380"
+    },
+    {
+      "file": "08-privacy-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 88515,
+      "width": 989,
+      "height": 714,
+      "sha256": "f5e9c17846068ee9e15f67f36a8b84a6f3b340ae01c3c69fd39f7b68f3c8af43"
+    },
+    {
+      "file": "09-snippets-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 42608,
+      "width": 989,
+      "height": 714,
+      "sha256": "80a38b1fa7b40d996e0020785d5dae37478516e6d30645e2963fc5f68eb3f066"
+    },
+    {
+      "file": "10-import-export-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 75217,
+      "width": 989,
+      "height": 714,
+      "sha256": "338e2fc6cbfa38de2bfb3b892c92acdf1175190697299cf92f224911cb1776e0"
+    },
+    {
+      "file": "11-setup-help-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 94595,
+      "width": 989,
+      "height": 714,
+      "sha256": "ada84ac91a9137d92dd49a53093e1e84b486d1b07ba68c4836a612e7fedacfe6"
+    },
+    {
+      "file": "12-clipboard-palette-baseline.jpg",
+      "format": "JPEG",
+      "bytes": 29202,
+      "width": 529,
+      "height": 554,
+      "sha256": "002e6a1daa038f6f1568e2ca9010d089be0667601e885a9a5e2244d794850847"
+    }
+  ]
+}

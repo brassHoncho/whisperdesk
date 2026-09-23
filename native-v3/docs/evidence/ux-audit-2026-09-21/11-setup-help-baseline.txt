@@ -1,0 +1,104 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					269 pane
+						270 text Setup help
+						271 text Choose a microphone in Audio, check your speech model, and configure a recording shortcut. WhisperDesk then stays in the tray while you work.
+						272 text Audio and transcripts stay on this device with the local recorder. Model downloads start only when you choose them on Models.
+						273 text 1. Finish local speech setup if needed
+						274 text Your saved setup is preserved. Review Settings if recording is unavailable. ID: GuideSetupCopyText
+						275 text Configuration checked. Runtime is tested when recording starts. ID: GuideSetupStatusText
+						276 button Review custom speech settings ID: GuideReviewCustomButton
+						277 text 2. Confirm your microphone
+						278 text The microphone selector is at the top of Audio settings. Fresh setup uses the system default or sole device when available; an unavailable saved device is never silently replaced. Windows checks access when you start recording. If access is blocked, review Windows Settings > Privacy & security > Microphone, then try again.
+						279 text Microphone selected; access not tested. Windows checks access when recording starts. ID: GuideMicrophoneStatusText
+						280 button Choose a microphone in Audio
+						281 text 3. Try one sentence
+						282 text In Audio, expand Test dictation. Choose Start recording, say “This is my first local dictation,” then choose Stop recording. A non-empty transcript must finish and save to local History to complete this check.
+						283 button Open the optional Test dictation section in Audio
+						284 text Current progress
+						285 text First dictation progress ID: GuideProgressText
+						286 button Review recovery ID: GuideNextButton
+						287 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Choose a microphone in Audio, check your speech model, and configure a recording shortcut. WhisperDesk then stays in the tray while you work.
+Audio and transcripts stay on this device with the local recorder. Model downloads start only when you choose them on Models.
+1. Finish local speech setup if needed
+Your saved setup is preserved. Review Settings if recording is unavailable.
+Configuration checked. Runtime is tested when recording starts.
+Review custom settings
+2. Confirm your microphone
+The microphone selector is at the top of Audio settings. Fresh setup uses the system default or sole device when available; an unavailable saved device is never silently replaced. Windows checks access when you start recording. If access is blocked, review Windows Settings > Privacy & security > Microphone, then try again.
+Microphone selected; access not tested. Windows checks access when recording starts.
+Choose microphone
+3. Try one sentence
+In Audio, expand Test dictation. Choose Start recording, say “This is my first local dictation,” then choose Stop recording. A non-empty transcript must finish and save to local History to complete this check.
+Open Test dictation
+Current progress
+Recording needs attention. Review recovery in History & recovery.
+Review recovery
+```

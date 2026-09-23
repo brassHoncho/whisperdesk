@@ -1,0 +1,33 @@
+Window: "WhisperDesk clipboard", App: WhisperDesk.App.exe.
+	0 window WhisperDesk clipboard Secondary Actions: Raise
+		1 pane
+			2 pane
+				3 edit (settable, string) Search saved text ID: SearchBox
+				4 list Saved text results ID: PaletteList
+					5 list item (selectable) PaletteEntry { Id = bf4be280-482c-43a5-9314-1722c673a432, Kind = transcript, Title = Transcript, Text = , Detail = 9/21/2026 7:03 PM }
+						6 text Transcript
+						7 text
+						8 text 9/21/2026 7:03 PM
+					9 list item (selectable) PaletteEntry { Id = 64c4ae61-5686-423b-872b-24554d336c87, Kind = transcript, Title = Transcript, Text = , Detail = 9/21/2026 7:03 PM }
+						10 text Transcript
+						11 text
+						12 text 9/21/2026 7:03 PM
+					13 list item (selectable) PaletteEntry { Id = ff36f190-3459-4995-8b22-d2bcf798b72e, Kind = transcript, Title = Transcript, Text = , Detail = 9/21/2026 7:03 PM }
+						14 text Transcript
+						15 text
+						16 text 9/21/2026 7:03 PM
+				17 edit Full text for selected item ID: SelectedTextPreview
+					18 text Selected text
+				19 text Recent transcriptions and saved snippets · Up to 100 matches ID: StatusText
+				20 text Apply unavailable here. Open with the palette shortcut from a supported field, with insertion enabled. ID: ApplyStatusText
+				21 button Copy ID: CopyButton
+				22 button Close ID: CloseButton
+				23 button (disabled) Apply selected text to the original field ID: ApplyButton
+		24 title bar (settable, string) Value: WhisperDesk clipboard
+			25 menu bar System ID: MenuBar
+				26 menu item System
+			27 button Minimize
+			28 button Maximize
+			29 button Close
+
+The focused UI element is 3 edit (settable, string) Search saved text ID: SearchBox.

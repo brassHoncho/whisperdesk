@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>true</UseAppHost>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>WhisperDesk.Capture.PathTests</AssemblyName>
+    <DefineConstants>$(DefineConstants);CAPTURE_LONG_PATH_APPHOST</DefineConstants>
+    <StartupObject>WhisperDesk.Core.Tests.CaptureLongPathProcessRunner</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/WhisperDesk.Core/WhisperDesk.Core.csproj" />
+    <Compile Include="../WhisperDesk.Core.Tests/CaptureArtifactLongPathTests.cs" Link="CaptureArtifactLongPathTests.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

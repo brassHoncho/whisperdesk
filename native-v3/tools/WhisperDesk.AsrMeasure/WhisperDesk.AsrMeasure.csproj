@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>WhisperDesk.AsrMeasure</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/WhisperDesk.Core/WhisperDesk.Core.csproj" />
+    <Compile Include="../../src/WhisperDesk.Core/CanonicalWav.cs" Link="CanonicalWav.cs" />
+    <InternalsVisibleTo Include="WhisperDesk.AsrMeasure.Tests" />
+  </ItemGroup>
+</Project>

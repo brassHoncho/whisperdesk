@@ -1,0 +1,203 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>WhisperDesk_App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../../resources/whisper-desk.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <EnableWinAppRunSupport>false</EnableWinAppRunSupport>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+    <PublishProfile Condition="Exists('Properties\PublishProfiles\win-$(Platform).pubxml')">win-$(Platform).pubxml</PublishProfile>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <Import Project="../../build/VadCatalog.targets" />
+  <Import Project="../../build/ModelNotices.targets" />
+  <Import Project="../../build/InsertionRuntime.targets" />
+  <Import Project="../../build/VoiceEditPreview.targets" />
+  <PropertyGroup Condition="'$(WhisperDeskInsertionEngineeringPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);WHISPERDESK_INSERTION_ENGINEERING_PREVIEW</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);WHISPERDESK_GRAMMAR_ENGINEERING_PREVIEW</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Grammar candidate inputs are explicit, pinned, and separate from released profiles. -->
+  <ItemGroup Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'">
+    <Content Include="$(WhisperDeskGrammarRuntimeStage)\harper-ls.exe" Link="Runtime\grammar\harper-ls.exe" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="$(WhisperDeskGrammarRuntimeStage)\harper-ls-LICENSE.txt" Link="Runtime\grammar\harper-ls-LICENSE.txt" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="$(WhisperDeskGrammarRuntimeStage)\harper-ls-receipt.json" Link="Runtime\grammar\harper-ls-receipt.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+
+  <Target Name="ValidateWhisperDeskGrammarCandidate" BeforeTargets="PrepareForBuild">
+    <Error Condition="$([System.String]::Copy('$(DefineConstants)').Contains('WHISPERDESK_GRAMMAR_ENGINEERING_PREVIEW')) and '$(WhisperDeskGrammarEngineeringPreview)' != 'true'" Text="Use the explicit WhisperDeskGrammarEngineeringPreview property and verified stage for the grammar candidate." />
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' != '' and '$(WhisperDeskGrammarEngineeringPreview)' != 'false' and '$(WhisperDeskGrammarEngineeringPreview)' != 'true'" Text="WhisperDeskGrammarEngineeringPreview must be true or false." />
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and ('$(WhisperDeskInsertionEngineeringPreview)' != 'true' or '$(WindowsPackageType)' != 'None')" Text="The grammar engineering candidate requires the unpackaged controlled insertion build." />
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' != 'true' and '$(WhisperDeskGrammarRuntimeStage)' != ''" Text="A grammar stage is only accepted by the explicit grammar engineering candidate." />
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and ('$(WhisperDeskGrammarRuntimeStage)' == '' or !$([System.IO.Path]::IsPathFullyQualified('$(WhisperDeskGrammarRuntimeStage)')))" Text="The grammar candidate requires an absolute verified grammar runtime stage." />
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and (!Exists('$(WhisperDeskGrammarRuntimeStage)\harper-ls.exe') or !Exists('$(WhisperDeskGrammarRuntimeStage)\harper-ls-LICENSE.txt') or !Exists('$(WhisperDeskGrammarRuntimeStage)\harper-ls-receipt.json'))" Text="The grammar stage must include the pinned executable, license and provenance receipt." />
+    <GetFileHash Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'" Files="$(WhisperDeskGrammarRuntimeStage)\harper-ls.exe" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateHash" />
+    </GetFileHash>
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and '%(_GrammarCandidateHash.FileHash)' != '2757AFD872A1572962659AAB2762CC55FB075DDE97D5FC59960111D01F1D2038'" Text="The grammar candidate executable does not match the pinned Harper artifact." />
+    <GetFileHash Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'" Files="$(WhisperDeskGrammarRuntimeStage)\harper-ls-LICENSE.txt" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateLicenseHash" />
+    </GetFileHash>
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and '%(_GrammarCandidateLicenseHash.FileHash)' != '516659B5EBCA507444FA0FC6ED97A01863CE081C2A04771C6F0CD7BEFCEF1008'" Text="The grammar candidate license does not match the pinned Harper license." />
+    <GetFileHash Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'" Files="$(WhisperDeskGrammarRuntimeStage)\harper-ls-receipt.json" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateReceiptHash" />
+    </GetFileHash>
+    <Error Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true' and '%(_GrammarCandidateReceiptHash.FileHash)' != 'AE42385E1AA597DB975FBE5473B3A77FE813C4417110558BF52AF188F69CF385'" Text="The grammar candidate receipt does not match the canonical Harper artifact receipt. Restage historical inputs with the current staging tool." />
+  </Target>
+
+  <Target Name="ValidateWhisperDeskGrammarCandidateOutput" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(WhisperDeskGrammarEngineeringPreview)' == 'true'">
+    <GetFileHash Files="$(TargetDir)Runtime\grammar\harper-ls.exe" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateOutputHash" />
+    </GetFileHash>
+    <Error Condition="'%(_GrammarCandidateOutputHash.FileHash)' != '2757AFD872A1572962659AAB2762CC55FB075DDE97D5FC59960111D01F1D2038'" Text="The copied grammar executable does not match the pinned Harper artifact." />
+    <GetFileHash Files="$(TargetDir)Runtime\grammar\harper-ls-LICENSE.txt" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateOutputLicenseHash" />
+    </GetFileHash>
+    <Error Condition="'%(_GrammarCandidateOutputLicenseHash.FileHash)' != '516659B5EBCA507444FA0FC6ED97A01863CE081C2A04771C6F0CD7BEFCEF1008'" Text="The copied grammar license does not match the pinned Harper license." />
+    <GetFileHash Files="$(TargetDir)Runtime\grammar\harper-ls-receipt.json" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_GrammarCandidateOutputReceiptHash" />
+    </GetFileHash>
+    <Error Condition="'%(_GrammarCandidateOutputReceiptHash.FileHash)' != 'AE42385E1AA597DB975FBE5473B3A77FE813C4417110558BF52AF188F69CF385'" Text="The copied grammar receipt does not match the canonical Harper artifact receipt." />
+  </Target>
+  <Target Name="RejectStaleWhisperDeskGrammarCandidate" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(WhisperDeskGrammarEngineeringPreview)' != 'true'">
+    <Error Condition="Exists('$(TargetDir)Runtime\grammar')" Text="This non-grammar build output contains a previous grammar candidate. Use a fresh output directory." />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="Assets\Cues\recording-start.wav" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\Cues\recording-stop.wav" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Remove="Assets\AppIcon.ico" />
+    <Content Include="../../../resources/whisper-desk.ico"
+             Link="Assets/AppIcon.ico"
+             CopyToOutputDirectory="Always"
+             CopyToPublishDirectory="Always" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../docs/THIRD_PARTY_NOTICES_LICENSE_STORAGE.md"
+             Link="Notices/THIRD_PARTY_NOTICES_LICENSE_STORAGE.md"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- speech-cpu-v1 is staged and validated before MSBuild sees it. Keep these
+       mappings explicit: build/artifact directories are never package inputs. -->
+  <ItemGroup Condition="'$(WhisperDeskRuntimeProfile)' == 'speech-cpu-v1'">
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime-package.json" Link="Runtime\speech-cpu\runtime-package.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\speech-host.exe" Link="Runtime\speech-cpu\speech-host.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\nemo_speech_asr_c.dll" Link="Runtime\speech-cpu\runtime\nemo_speech_asr_c.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\nemo_speech_asr.dll" Link="Runtime\speech-cpu\runtime\nemo_speech_asr.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\ggml.dll" Link="Runtime\speech-cpu\runtime\ggml.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\ggml-base.dll" Link="Runtime\speech-cpu\runtime\ggml-base.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\ggml-cpu.dll" Link="Runtime\speech-cpu\runtime\ggml-cpu.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\msvcp140.dll" Link="Runtime\speech-cpu\runtime\msvcp140.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\vcruntime140.dll" Link="Runtime\speech-cpu\runtime\vcruntime140.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\vcruntime140_1.dll" Link="Runtime\speech-cpu\runtime\vcruntime140_1.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime\vcomp140.dll" Link="Runtime\speech-cpu\runtime\vcomp140.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nlohmann-json-LICENSE.MIT" Link="Runtime\speech-cpu\notices\nlohmann-json-LICENSE.MIT" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nlohmann-json.md" Link="Runtime\speech-cpu\notices\nlohmann-json.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\NOTICE" Link="Runtime\speech-cpu\notices\nemo-speech\NOTICE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\THIRD_PARTY_NOTICES.md" Link="Runtime\speech-cpu\notices\nemo-speech\THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\cpp-httplib\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\cpp-httplib\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\ggml\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\ggml\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\llama.cpp\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\llama.cpp\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\miniaudio\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\miniaudio\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\abseil\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\abseil\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\protobuf\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\protobuf\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\sentencepiece\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\sentencepiece\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\utf8-range\LICENSE" Link="Runtime\speech-cpu\notices\nemo-speech\third_party\vcpkg\utf8-range\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(WhisperDeskRuntimeStage)\Notices\THIRD_PARTY_NOTICES_OFFLINE_LICENSING.md" Link="Notices\THIRD_PARTY_NOTICES_OFFLINE_LICENSING.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="ValidateWhisperDeskRuntimeProfile" BeforeTargets="PrepareForBuild">
+    <Error Condition="('$(WhisperDeskInsertionEngineeringPreview)' == 'true' or $([System.String]::Copy('$(DefineConstants)').Contains('WHISPERDESK_INSERTION_ENGINEERING_PREVIEW'))) and '$(WindowsPackageType)' != 'None'" Text="Controlled insertion engineering builds are unpackaged only; do not include them in MSIX releases." />
+    <Error Condition="'$(WhisperDeskRuntimeProfile)' != '' and '$(WhisperDeskRuntimeProfile)' != 'base' and '$(WhisperDeskRuntimeProfile)' != 'speech-cpu-v1'" Text="Unsupported WhisperDesk runtime profile." />
+    <Error Condition="'$(WhisperDeskRuntimeProfile)' == 'base' and '$(WhisperDeskRuntimeStage)' != ''" Text="The base profile cannot consume a native runtime stage." />
+    <Error Condition="'$(WhisperDeskRuntimeProfile)' == 'speech-cpu-v1' and '$(WhisperDeskRuntimeStage)' == ''" Text="speech-cpu-v1 requires an explicit validated runtime stage." />
+    <Error Condition="'$(WhisperDeskRuntimeProfile)' == 'speech-cpu-v1' and !$([System.IO.Path]::IsPathRooted('$(WhisperDeskRuntimeStage)'))" Text="speech-cpu-v1 runtime stage must be an absolute path." />
+    <Error Condition="'$(WhisperDeskRuntimeProfile)' == 'speech-cpu-v1' and !Exists('$(WhisperDeskRuntimeStage)\Runtime\speech-cpu\runtime-package.json')" Text="speech-cpu-v1 runtime stage manifest is missing." />
+  </Target>
+
+  <!-- WinUI's XAML copy task concatenates OutputPath and the filename. A CLI
+       output override without a trailing separator can put XBF files beside the app. -->
+  <Target Name="ValidateWhisperDeskXamlOutput" AfterTargets="CopyFilesToOutputDirectory">
+    <Error Condition="!Exists('$(TargetDir)MainWindow.xbf') or !Exists('$(TargetDir)MainPage.xbf') or !Exists('$(TargetDir)App.xbf') or !Exists('$(TargetDir)RecorderHudView.xbf')"
+           Text="WhisperDesk compiled XAML is missing from the application output. Supply a trailing directory separator when overriding OutputPath or --output." />
+  </Target>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!--
+    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
+    Tools extension to be activated for this project even if the Windows App SDK Nuget
+    package has not yet been restored.
+  -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7705" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260317003" />
+    <!-- This native app never instantiates WebView2. Exclude its transitive
+         build/runtime assets instead of shipping unused browser bindings. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3179.45" ExcludeAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WhisperDesk.Core\WhisperDesk.Core.csproj" />
+    <ProjectReference Include="..\WhisperDesk.Windows\WhisperDesk.Windows.csproj" />
+  </ItemGroup>
+
+  <!--
+    Microsoft.Windows.SDK.BuildTools.WinApp adds first-class support for
+    `dotnet run` on packaged WinUI apps: it hooks the .NET CLI Run target to
+    register a debug identity via the winapp CLI and launch the app with
+    package identity (AUMID).
+    Set <EnableWinAppRunSupport>false</EnableWinAppRunSupport> in a
+    <PropertyGroup> above to opt out.
+  -->
+
+  <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <!-- Publish Properties -->
+  <PropertyGroup>
+    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
+    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+    <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
+    <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">False</PublishTrimmed>
+  </PropertyGroup>
+</Project>

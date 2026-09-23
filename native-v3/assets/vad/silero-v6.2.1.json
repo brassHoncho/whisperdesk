@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "artifact": "silero-v6.2.1.onnx",
+  "upstream": {
+    "repository": "https://github.com/snakers4/silero-vad",
+    "tag": "v6.2.1",
+    "commit": "7e30209a3e901f9842f81b225f3e93d8199902b1",
+    "sourceUrl": "https://raw.githubusercontent.com/snakers4/silero-vad/7e30209a3e901f9842f81b225f3e93d8199902b1/src/silero_vad/data/silero_vad.onnx",
+    "wrapperUrl": "https://raw.githubusercontent.com/snakers4/silero-vad/7e30209a3e901f9842f81b225f3e93d8199902b1/src/silero_vad/utils_vad.py"
+  },
+  "bytes": 2327524,
+  "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+  "opset": 16,
+  "sampleRate": 16000,
+  "newSamplesPerWindow": 512,
+  "priorContextSamples": 64,
+  "inputs": [
+    { "name": "input", "type": "float32", "shape": [1, 576] },
+    { "name": "state", "type": "float32", "shape": [2, 1, 128] },
+    { "name": "sr", "type": "int64", "shape": [], "value": 16000 }
+  ],
+  "outputs": [
+    { "name": "output", "type": "float32", "shape": [1, 1], "range": [0, 1] },
+    { "name": "stateN", "type": "float32", "shape": [2, 1, 128] }
+  ],
+  "contractScope": "Actual 16 kHz batch-one tensor shapes. The upstream graph declares dynamic dimensions. State and context persist across windows and reset per session.",
+  "runtime": {
+    "package": "Microsoft.ML.OnnxRuntime",
+    "version": "1.30.0",
+    "managedPackage": "Microsoft.ML.OnnxRuntime.Managed",
+    "managedVersion": "1.30.0",
+    "repositoryCommit": "f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7",
+    "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg",
+    "executionProvider": "CPUExecutionProvider",
+    "executionMode": "sequential",
+    "intraOpThreads": 1,
+    "interOpThreads": 1,
+    "ownership": "One analysis worker in an isolated VAD host. App-process inference is not approved.",
+    "telemetry": "OrtEnv.Instance().DisableTelemetryEvents() is called before session construction. Shared OrtEnv is not disposed. This is API event suppression, not proof of zero initialization or OS telemetry, or measured network privacy.",
+    "privacySourceUrl": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.30.0/docs/Privacy.md"
+  },
+  "notices": [
+    {
+      "path": "../../third-party/Silero-VAD-LICENSE.txt",
+      "license": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/snakers4/silero-vad/7e30209a3e901f9842f81b225f3e93d8199902b1/LICENSE",
+      "sourceSha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+      "archivedSha256": "51c19c8be941a3fb00ccf58f0bf9053de9f7237a0b37327896eabad32dffe873",
+      "textNormalization": "One final LF added; all upstream license text preserved."
+    },
+    {
+      "path": "../../third-party/ONNX-Runtime-LICENSE.txt",
+      "license": "MIT",
+      "sourcePackage": "Microsoft.ML.OnnxRuntime/1.30.0",
+      "sourceMember": "LICENSE",
+      "sourceSha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "archivedSha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "textNormalization": "CRLF normalized to LF by apply_patch; exact remaining text preserved."
+    },
+    {
+      "path": "../../third-party/ONNX-Runtime-ThirdPartyNotices.txt",
+      "sourcePackage": "Microsoft.ML.OnnxRuntime/1.30.0",
+      "sourceMember": "ThirdPartyNotices.txt",
+      "sourceSha256": "c53a76501ef60db6f865f20599f220761201ac4057683acefdab37d861b86622",
+      "archivedSha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "textNormalization": "CRLF normalized to LF by apply_patch; exact remaining text preserved."
+    }
+  ],
+  "trustPolicy": "Provenance only: this manifest cannot override the compiled model size/hash or tensor contract. No arbitrary graph or external-data model is admitted.",
+  "acceptanceScope": "Authentic-model synthetic CPU tensor verification only. No coordinator/App wiring, host implementation, packaging admission, speech accuracy, endpoint comparison, desktop, signing, licensing clearance, or Store acceptance is established."
+}

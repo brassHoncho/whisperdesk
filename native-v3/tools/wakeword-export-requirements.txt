@@ -1,0 +1,6 @@
+torch==2.10.0
+torchlibrosa==0.1.0
+librosa==0.10.2.post1
+numpy==1.26.4
+onnx==1.17.0
+onnxruntime==1.23.2

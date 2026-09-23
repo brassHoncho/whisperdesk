@@ -1,0 +1,29 @@
+<Project>
+  <!-- Reviewed native build and tests are recorded in docs/INSERTION.md.
+       Supplying a directory cannot authorize different executable bytes. -->
+  <PropertyGroup>
+    <_InsertionRuntimeSha256>B548FDCC24310E3038210548DD2B02E81A8C459F0058D09CA11E737120ECC2A6</_InsertionRuntimeSha256>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WhisperDeskInsertionRuntimeStage)' != ''">
+    <Content Include="$(WhisperDeskInsertionRuntimeStage)\insertion-host.exe" Link="Runtime\insertion\insertion-host.exe" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="ValidateWhisperDeskInsertionRuntime" BeforeTargets="PrepareForBuild" Condition="'$(WhisperDeskInsertionRuntimeStage)' != ''">
+    <Error Condition="!$([System.IO.Path]::IsPathFullyQualified('$(WhisperDeskInsertionRuntimeStage)'))" Text="Insertion runtime staging requires an absolute directory." />
+    <Error Condition="'$(WindowsPackageType)' != 'None'" Text="Insertion runtime acceptance candidates are unpackaged until native acceptance and release gates pass." />
+    <Error Condition="'$(WhisperDeskInsertionEngineeringPreview)' == 'true' or '$(WhisperDeskVoiceEditEngineeringPreview)' == 'true'" Text="Use a separate fresh output for the ordinary insertion candidate and controlled engineering previews." />
+    <Error Condition="!Exists('$(WhisperDeskInsertionRuntimeStage)\insertion-host.exe')" Text="The pinned insertion executable is missing from the supplied stage." />
+    <GetFileHash Files="$(WhisperDeskInsertionRuntimeStage)\insertion-host.exe" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_InsertionRuntimeInputHash" />
+    </GetFileHash>
+    <Error Condition="'%(_InsertionRuntimeInputHash.FileHash)' != '$(_InsertionRuntimeSha256)'" Text="The insertion executable does not match the reviewed native build." />
+  </Target>
+  <Target Name="ValidateWhisperDeskInsertionRuntimeOutput" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(WhisperDeskInsertionRuntimeStage)' != ''">
+    <GetFileHash Files="$(TargetDir)Runtime\insertion\insertion-host.exe" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_InsertionRuntimeOutputHash" />
+    </GetFileHash>
+    <Error Condition="'%(_InsertionRuntimeOutputHash.FileHash)' != '$(_InsertionRuntimeSha256)'" Text="The copied insertion executable does not match the reviewed native build." />
+  </Target>
+  <Target Name="RejectStaleWhisperDeskInsertionRuntime" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(WhisperDeskInsertionRuntimeStage)' == ''">
+    <Error Condition="Exists('$(TargetDir)Runtime\insertion')" Text="This output contains a previous insertion runtime. Use a fresh output directory or the explicit verified stage." />
+  </Target>
+</Project>

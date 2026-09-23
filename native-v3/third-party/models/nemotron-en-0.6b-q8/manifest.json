@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": {
+    "id": "nemotron-en-0.6b-q8",
+    "bytes": 699872960,
+    "sha256": "d9a01898d2a611c8764e23a1c2f45e70bbd5a425dc4de93692ac951dd603812d"
+  },
+  "retrievedUtcDate": "2026-09-20",
+  "modelRevision": "ebe59e5a817142986528bbbee5dba8db7b38ed50",
+  "licenseVersionDate": "2025-10-24",
+  "files": {
+    "Notice.txt": {
+      "bytes": 67,
+      "sha256": "5fc60716a9ba57f3792e71ed776b4065671c64d0c2db716698f4d646ad833eb1",
+      "sourceUrl": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
+    },
+    "MODEL-CARD.md": {
+      "bytes": 25987,
+      "sha256": "7701f4b2f1c16542c8ceb2b3a61dd144032898c17f4dc9cc1bbecda6972edec8",
+      "sourceUrl": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b/raw/ebe59e5a817142986528bbbee5dba8db7b38ed50/README.md"
+    },
+    "NVIDIA-Open-Model-License.pdf": {
+      "bytes": 79005,
+      "sha256": "4d2fb590aa9b30c47f2058bff17291df7fa2aa0c1bd775a20703da9bb267cfab",
+      "sourceUrl": "https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/enterprise-software/nvidia-open-model-license-agreements-24-10-2025.pdf"
+    },
+    "NVIDIA-Trustworthy-AI-Terms.pdf": {
+      "bytes": 179137,
+      "sha256": "18c09faa73a1521d9e68b4e1daff9a8380ced481b061ab6d1e3ffdffb1da91bd",
+      "sourceUrl": "https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/trustworthy-ai/Trustworthy%20AI%20terms%20published-2024-07-01.pdf"
+    }
+  }
+}

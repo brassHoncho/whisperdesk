@@ -1,0 +1,45 @@
+<Project>
+  <PropertyGroup>
+    <_WhisperDeskVadCatalogApprovalPath>$(MSBuildThisFileDirectory)..\runtime-catalogs\vad-dev-preview-v1.approval.json</_WhisperDeskVadCatalogApprovalPath>
+    <_WhisperDeskVadCatalogManifestPath>$(MSBuildThisFileDirectory)..\runtime-catalogs\vad-dev-preview-v1.manifest.json</_WhisperDeskVadCatalogManifestPath>
+    <_WhisperDeskVadCatalogApprovalSha256>43fb68160edd323f812d5e1bac9862d10b73b6c50c4029c7708205883664582b</_WhisperDeskVadCatalogApprovalSha256>
+    <_WhisperDeskVadCatalogManifestSha256>248a8292fa335d1d349187dd6a379b72ae42bbc4facc7d0239a72934113356a0</_WhisperDeskVadCatalogManifestSha256>
+    <_WhisperDeskVadCatalogProfileIsEmpty>$([System.String]::IsNullOrEmpty('$(WhisperDeskVadCatalogProfile)'))</_WhisperDeskVadCatalogProfileIsEmpty>
+    <_WhisperDeskVadCatalogProfileIsNone>$([System.String]::Equals('$(WhisperDeskVadCatalogProfile)', 'none', System.StringComparison.Ordinal))</_WhisperDeskVadCatalogProfileIsNone>
+    <_WhisperDeskVadCatalogProfileIsPreview>$([System.String]::Equals('$(WhisperDeskVadCatalogProfile)', 'vad-dev-preview-v1', System.StringComparison.Ordinal))</_WhisperDeskVadCatalogProfileIsPreview>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and '$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);WHISPERDESK_VAD_ENGINEERING_PREVIEW</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and '$(Configuration)' == 'Debug'">
+    <EmbeddedResource Include="$(_WhisperDeskVadCatalogApprovalPath)"
+                      LogicalName="WhisperDesk.Core.VadCatalog.vad-dev-preview-v1.approval.json" />
+    <EmbeddedResource Include="$(_WhisperDeskVadCatalogManifestPath)"
+                      LogicalName="WhisperDesk.Core.VadCatalog.vad-dev-preview-v1.manifest.json" />
+  </ItemGroup>
+
+  <Target Name="ValidateWhisperDeskVadCatalogProfile" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsEmpty)' != 'True' and '$(_WhisperDeskVadCatalogProfileIsNone)' != 'True' and '$(_WhisperDeskVadCatalogProfileIsPreview)' != 'True'"
+           Text="Unknown WhisperDeskVadCatalogProfile '$(WhisperDeskVadCatalogProfile)'. Expected none or vad-dev-preview-v1." />
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and '$(Configuration)' != 'Debug'"
+           Text="WhisperDeskVadCatalogProfile vad-dev-preview-v1 is permitted only in Debug builds." />
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and !Exists('$(_WhisperDeskVadCatalogApprovalPath)')"
+           Text="Frozen VAD approval resource is missing." />
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and !Exists('$(_WhisperDeskVadCatalogManifestPath)')"
+           Text="Frozen VAD manifest resource is missing." />
+    <GetFileHash Files="$(_WhisperDeskVadCatalogApprovalPath)" Algorithm="SHA256"
+                 Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and Exists('$(_WhisperDeskVadCatalogApprovalPath)')">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskVadCatalogApprovalHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(_WhisperDeskVadCatalogManifestPath)" Algorithm="SHA256"
+                 Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and Exists('$(_WhisperDeskVadCatalogManifestPath)')">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskVadCatalogManifestHash" />
+    </GetFileHash>
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and '%(_WhisperDeskVadCatalogApprovalHash.FileHash)' != '$(_WhisperDeskVadCatalogApprovalSha256)'"
+           Text="Frozen VAD approval resource SHA256 does not match the compiled pin." />
+    <Error Condition="'$(_WhisperDeskVadCatalogProfileIsPreview)' == 'True' and '%(_WhisperDeskVadCatalogManifestHash.FileHash)' != '$(_WhisperDeskVadCatalogManifestSha256)'"
+           Text="Frozen VAD manifest resource SHA256 does not match the compiled pin." />
+  </Target>
+</Project>

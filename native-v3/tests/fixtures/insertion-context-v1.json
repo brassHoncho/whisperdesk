@@ -1,0 +1,64 @@
+{
+  "schema": "whisperdesk-insertion-context-v1",
+  "character_sets": {
+    "python_whitespace_units": [9, 10, 11, 12, 13, 28, 29, 30, 31, 32, 133, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288],
+    "trailing_closer_units": [41, 93, 125, 39, 34, 187, 8221, 8217],
+    "attach_to_previous_units": [46, 44, 33, 63, 59, 58, 37, 41, 93, 125, 187, 8221, 8217],
+    "attach_to_following_units": [40, 91, 123, 171, 8220, 8216]
+  },
+  "utf16_unit_cases": [
+    { "id": "lone-high-surrogate", "units": [55296], "valid": false },
+    { "id": "lone-low-surrogate", "units": [56320], "valid": false },
+    { "id": "high-followed-by-letter", "units": [55296, 65], "valid": false },
+    { "id": "reversed-surrogate-pair", "units": [56320, 55296], "valid": false },
+    { "id": "valid-surrogate-pair", "units": [55357, 56832], "valid": true }
+  ],
+  "spacing_cases": [
+    { "id": "empty-document", "before": "", "after": "", "left_complete": true, "left_adjacent": false, "left_reaches_document_start": true, "right_complete": true, "right_adjacent": false, "right_reaches_document_end": true, "sentence": "Start", "leading": "Suppress", "trailing": "Suppress", "input": "Hello", "expected": "Hello", "complete_context": true },
+    { "id": "word-next", "before": "word", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Permit", "input": "Hello", "expected": " hello ", "complete_context": true },
+    { "id": "existing-spaces", "before": "word ", "after": " next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Suppress", "trailing": "Suppress", "input": "Hello", "expected": "hello", "complete_context": true },
+    { "id": "sentence-closer", "before": "done. \"", "after": "", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": true, "right_complete": true, "right_adjacent": false, "right_reaches_document_end": true, "sentence": "Start", "leading": "Permit", "trailing": "Suppress", "input": "Hello", "expected": " Hello", "complete_context": true },
+    { "id": "following-comma", "before": "word", "after": ",", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Suppress", "input": "Hello", "expected": " hello", "complete_context": true },
+    { "id": "paired-attachments", "before": "(", "after": ")", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Suppress", "trailing": "Suppress", "input": "Hello", "expected": "hello", "complete_context": true },
+    { "id": "acronym", "before": "word", "after": "", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": false, "right_reaches_document_end": true, "sentence": "Continuation", "leading": "Permit", "trailing": "Suppress", "input": "NASA", "expected": " NASA", "complete_context": true },
+    { "id": "pronoun-i", "before": "word", "after": "", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": false, "right_reaches_document_end": true, "sentence": "Continuation", "leading": "Permit", "trailing": "Suppress", "input": "I", "expected": " I", "complete_context": true },
+    { "id": "punctuation-prefix", "before": "word", "after": "", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": false, "right_reaches_document_end": true, "sentence": "Continuation", "leading": "Permit", "trailing": "Suppress", "input": ",Hello", "expected": ",hello", "complete_context": true },
+    { "id": "opening-delimiter", "before": "word", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Permit", "input": "(", "expected": " (", "complete_context": true },
+    { "id": "clipped-whitespace", "before": "   ", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Unknown", "leading": "Suppress", "trailing": "Permit", "input": "Hello", "expected": "Hello", "complete_context": false },
+    { "id": "newline", "before": "\n", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Start", "leading": "Suppress", "trailing": "Permit", "input": "Hello", "expected": "Hello ", "complete_context": true },
+    { "id": "combining-and-zwj", "before": "word", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Permit", "input": "é👩‍💻", "expected": " é👩‍💻 ", "complete_context": true },
+    { "id": "non-ascii-prefix", "before": "word", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Permit", "input": "éContinue", "expected": " écontinue ", "complete_context": true },
+    { "id": "punctuation-only", "before": "word", "after": "next", "left_complete": true, "left_adjacent": true, "left_reaches_document_start": false, "right_complete": true, "right_adjacent": true, "right_reaches_document_end": false, "sentence": "Continuation", "leading": "Permit", "trailing": "Permit", "input": "...", "expected": "... ", "complete_context": true }
+  ],
+  "policy_sets": {
+    "terminal_processes": ["cmd.exe", "powershell.exe", "pwsh.exe", "windowsterminal.exe", "wt.exe", "mintty.exe", "putty.exe", "kitty.exe", "conemu.exe", "conemu64.exe"],
+    "ide_processes": ["code.exe", "devenv.exe", "pycharm64.exe", "idea64.exe", "webstorm64.exe", "rider64.exe", "goland64.exe", "clion64.exe", "sublime_text.exe", "notepad++.exe", "atom.exe"],
+    "ai_processes": ["cursor.exe", "windsurf.exe"],
+    "email_processes": ["outlook.exe", "olk.exe", "thunderbird.exe"],
+    "chat_processes": ["slack.exe", "discord.exe", "teams.exe", "ms-teams.exe", "telegram.exe"],
+    "document_processes": ["winword.exe", "notepad.exe", "wordpad.exe", "write.exe", "libreoffice.exe", "soffice.bin", "obsidian.exe"],
+    "ai_title_markers": ["chatgpt", "claude", "gemini", "microsoft copilot", "github copilot", "perplexity", "poe.com"],
+    "email_title_markers": ["gmail", "outlook mail", "proton mail", "yahoo mail"],
+    "chat_title_markers": ["slack", "discord", "microsoft teams", "google chat"]
+  },
+  "policy_cases": [
+    { "id": "global-disabled", "enabled": false, "entries": [], "process_status": "Unavailable", "process": "", "title_status": "Unavailable", "title": "", "category": "Unknown", "mode": "Dictation", "exact": "GlobalDisabled", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "app-disabled", "enabled": true, "entries": [{"slot": 1, "process": "slack.exe", "flags": 3}], "process_status": "Complete", "process": "SLACK.EXE", "title_status": "Unavailable", "title": "", "category": "Unknown", "mode": "Dictation", "exact": "AppDisabled", "slot": 1, "input": "Hello", "expected": "Hello" },
+    { "id": "terminal-beats-ai-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "PWSH.EXE", "title_status": "Complete", "title": "ChatGPT", "category": "Terminal", "mode": "Dictation", "exact": "Terminal", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "ide-beats-email-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "code.exe", "title_status": "Complete", "title": "Gmail", "category": "Ide", "mode": "Dictation", "exact": "Ide", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "mixed-editor", "enabled": true, "entries": [], "process_status": "Complete", "process": "Cursor.EXE", "title_status": "Complete", "title": "Notes", "category": "AiAssistant", "mode": "PromptWriting", "exact": "MixedEditor", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "ai-title-over-email", "enabled": true, "entries": [], "process_status": "Complete", "process": "outlook.exe", "title_status": "Complete", "title": "Claude", "category": "AiAssistant", "mode": "PromptWriting", "exact": "None", "slot": 0, "input": "Hello", "expected": " hello " },
+    { "id": "email-process-over-chat-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "outlook.exe", "title_status": "Complete", "title": "Slack", "category": "Email", "mode": "Dictation", "exact": "None", "slot": 0, "input": "Hello", "expected": " hello " },
+    { "id": "document-process-ai-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "winword.exe", "title_status": "Complete", "title": "ChatGPT", "category": "AiAssistant", "mode": "PromptWriting", "exact": "None", "slot": 0, "input": "Hello", "expected": " hello " },
+    { "id": "instruction-only-slot", "enabled": true, "entries": [{"slot": 1, "process": "notes.exe", "flags": 2}], "process_status": "Complete", "process": "NOTES.EXE", "title_status": "Complete", "title": "Notes", "category": "Generic", "mode": "Dictation", "exact": "None", "slot": 1, "input": "Hello", "expected": " hello " },
+    { "id": "known-selector-title-unavailable", "enabled": true, "entries": [{"slot": 1, "process": "notes.exe", "flags": 2}], "process_status": "Complete", "process": "notes.exe", "title_status": "Unavailable", "title": "", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 1, "input": "Hello", "expected": "Hello" },
+    { "id": "process-unavailable", "enabled": true, "entries": [], "process_status": "Unavailable", "process": "", "title_status": "Complete", "title": "ChatGPT", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "non-ascii-process", "enabled": true, "entries": [], "process_status": "NonAscii", "process": "", "title_status": "Complete", "title": "ChatGPT", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "over-cap-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "notes.exe", "title_status": "OverCap", "title": "", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "over-cap-process", "enabled": true, "entries": [], "process_status": "OverCap", "process": "", "title_status": "Complete", "title": "ChatGPT", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "malformed-process", "enabled": true, "entries": [], "process_status": "Malformed", "process": "", "title_status": "Complete", "title": "ChatGPT", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "malformed-title", "enabled": true, "entries": [], "process_status": "Complete", "process": "notes.exe", "title_status": "Malformed", "title": "", "category": "Unknown", "mode": "Dictation", "exact": "ClassificationUnknown", "slot": 0, "input": "Hello", "expected": "Hello" },
+    { "id": "nonmatching-disabled-slot", "enabled": true, "entries": [{"slot": 1, "process": "disabled.exe", "flags": 1}], "process_status": "Complete", "process": "notes.exe", "title_status": "Complete", "title": "Notes", "category": "Generic", "mode": "Dictation", "exact": "None", "slot": 0, "input": "Hello", "expected": " hello " }
+  ],
+  "limits": { "context_units": 64, "process_units": 128, "caption_units": 512, "snapshot_entries": 64, "selector_units": 128 }
+}

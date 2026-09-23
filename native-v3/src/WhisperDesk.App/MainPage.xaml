@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="WhisperDesk_App.MainPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Foreground="{ThemeResource WdTextPrimaryBrush}">
+ <Page.Resources>
+  <Style x:Key="SettingsSectionTitleStyle" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="16"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <DataTemplate x:Key="SettingsSectionHeaderTemplate">
+   <TextBlock Text="{Binding}" Style="{StaticResource SettingsSectionTitleStyle}"/>
+  </DataTemplate>
+ </Page.Resources>
+ <Grid Background="{ThemeResource WdSurfaceBaseBrush}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <InfoBar x:Name="AppMessage" IsOpen="False" Severity="Error" Margin="16,4" IsClosable="True"/>
+  <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Auto" OpenPaneLength="232" ExpandedModeThresholdWidth="900" CompactModeThresholdWidth="640" IsSettingsVisible="False" IsBackButtonVisible="Collapsed" SelectionChanged="Nav_SelectionChanged" ItemInvoked="Nav_ItemInvoked">
+   <NavigationView.MenuItems>
+    <NavigationViewItemHeader Content="Everyday dictation"/>
+    <NavigationViewItem Content="Audio" Tag="dictate" Icon="Microphone"/>
+    <NavigationViewItem Content="Speech models" Tag="models" Icon="Download"/>
+    <NavigationViewItem Content="Shortcuts" Tag="settings" Icon="Keyboard"/>
+    <NavigationViewItem Content="Output" Tag="output" Icon="Send"/>
+    <NavigationViewItem Content="Appearance" Tag="appearance" Icon="FontColor"/>
+    <NavigationViewItem Content="History &amp; recovery" Tag="history" Icon="Clock"/>
+    <NavigationViewItemHeader Content="Text tools"/>
+    <NavigationViewItem Content="Vocabulary" Tag="vocabulary" Icon="Library"/>
+    <NavigationViewItem Content="Snippets" Tag="snippets" Icon="Paste"/>
+    <NavigationViewItemHeader Content="Support &amp; data"/>
+    <NavigationViewItem Content="Privacy" Tag="privacy" Icon="ProtectedDocument"/>
+    <NavigationViewItem Content="Import &amp; export" Tag="data" Icon="Save"/>
+    <NavigationViewItem Content="Advanced" Tag="advanced" Icon="Setting"/>
+    <NavigationViewItem Content="Setup help" Tag="get-started" Icon="Help"/>
+   </NavigationView.MenuItems>
+   <NavigationView.PaneFooter>
+    <StackPanel Spacing="8" Margin="12">
+     <TextBlock Text="Closing this window keeps WhisperDesk in the tray." FontSize="12" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+     <Button Content="Exit WhisperDesk" Click="ExitWhisperDesk_Click" HorizontalAlignment="Stretch" AutomationProperties.Name="Exit WhisperDesk and stop recording"/>
+    </StackPanel>
+   </NavigationView.PaneFooter>
+   <Grid>
+   <Grid Padding="28,28" MaxWidth="816" HorizontalAlignment="Stretch">
+    <Grid x:Name="DictatePanel">
+     <ScrollViewer VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel x:Name="DictateContentHost" Spacing="18" Padding="0,0,0,24">
+        <TextBlock Text="Audio" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="Choose your microphone here. To dictate, focus a text field and use your recording shortcut. Recordings started from the tray are saved for Copy." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        <StackPanel Spacing="8">
+         <ComboBox x:Name="MicBox" Header="Microphone" DisplayMemberPath="Name" SelectionChanged="MicBox_SelectionChanged" HorizontalAlignment="Stretch"/>
+         <Button x:Name="RefreshMicrophonesButton" Content="Refresh microphones" Click="RefreshMicrophones_Click" HorizontalAlignment="Left"/>
+         <TextBlock Text="The microphone stays off until you start recording. Windows checks access when recording starts." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        </StackPanel>
+        <Expander x:Name="VoiceSettingsSection" HeaderTemplate="{StaticResource SettingsSectionHeaderTemplate}" Header="Voice detection" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <StackPanel Spacing="10">
+
+         <CheckBox x:Name="VoiceDetectionBox" Content="Enable voice detection" Click="VadDraft_Changed"/>
+         <CheckBox x:Name="VoiceAutoStopBox" Content="Stop automatically after silence" Click="VadDraft_Changed"/>
+         <TextBox x:Name="VoicePauseMsBox" Header="Pause duration (milliseconds)" PlaceholderText="200–10000" MaxLength="5" TextChanged="VadDraft_Changed" AutomationProperties.Name="Voice detection pause duration in milliseconds"/>
+         <TextBlock Text="Automatic stop applies to recordings started with the button or toggle shortcut. Hold-to-record always ends when you release the key." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <Button x:Name="SaveVoiceSettingsButton" Content="Save voice settings" Click="SaveVoiceSettings_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <TextBlock x:Name="VoiceDetectionStatusText" Text="Effective preference: voice detection off. Actual recorder: voice detection disabled." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Voice detection preference and recorder status"/>
+        </StackPanel>
+     </Expander>
+        <Border BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+         <StackPanel Spacing="8">
+          <TextBlock x:Name="StateText" Text="Checking your setup…" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          <TextBlock x:Name="ConfigWarning" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
+          <TextBlock x:Name="RecordingModelStatusText" Text="Checking your local speech model and setup…" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          <TextBlock x:Name="RecordingSetupDetailText" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+          <Button x:Name="RecordingSetupButton" Content="Finish setup" Click="RecordingSetup_Click" Visibility="Collapsed" HorizontalAlignment="Left"/>
+          <Button x:Name="RecordingExistingModelButton" Content="Choose an existing model file" Click="ChooseExistingModel_Click" Visibility="Collapsed" HorizontalAlignment="Left"/>
+          <TextBlock Text="Using an existing model keeps the original and makes a checked local copy (about 700 MB)." Visibility="{Binding Visibility, ElementName=RecordingExistingModelButton, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+          <ProgressBar Visibility="{Binding Visibility, ElementName=ModelProgress, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate, ElementName=ModelProgress, Mode=OneWay}" Value="{Binding Value, ElementName=ModelProgress, Mode=OneWay}" Minimum="0" Maximum="100" AutomationProperties.Name="Speech model setup progress"/>
+          <Button x:Name="RecordingModelCancelButton" Content="Cancel setup operation" Click="CancelModel_Click" Visibility="Collapsed" HorizontalAlignment="Left"/>
+          <Button Content="Configure recording shortcuts" Click="OpenDictationPreferences_Click" HorizontalAlignment="Left"/>
+         </StackPanel>
+        </Border>
+        <Expander x:Name="DictationTestSection" Header="Test dictation" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+         <StackPanel Spacing="14">
+          <TextBlock Text="Optional: record a short sentence to check your microphone and speech model. This test saves its transcript to History." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <Grid x:Name="RecorderActionGrid" ColumnSpacing="12" RowSpacing="10">
+          <VisualStateManager.VisualStateGroups>
+           <VisualStateGroup>
+            <VisualState x:Name="CompactRecorderActions">
+             <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="0"/></VisualState.StateTriggers>
+             <VisualState.Setters>
+              <Setter Target="RecordButton.(Grid.Row)" Value="0"/><Setter Target="RecordButton.(Grid.Column)" Value="0"/><Setter Target="RecordButton.(Grid.ColumnSpan)" Value="2"/><Setter Target="RecordButton.HorizontalAlignment" Value="Stretch"/>
+              <Setter Target="CancelButton.(Grid.Row)" Value="2"/><Setter Target="CancelButton.(Grid.Column)" Value="0"/><Setter Target="CancelButton.(Grid.ColumnSpan)" Value="2"/><Setter Target="CancelButton.HorizontalAlignment" Value="Stretch"/>
+              <Setter Target="ElapsedText.(Grid.Row)" Value="3"/><Setter Target="ElapsedText.(Grid.Column)" Value="0"/><Setter Target="ElapsedText.(Grid.ColumnSpan)" Value="2"/>
+             </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="WideRecorderActions">
+             <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="760"/></VisualState.StateTriggers>
+             <VisualState.Setters>
+              <Setter Target="RecordButton.(Grid.Row)" Value="0"/><Setter Target="RecordButton.(Grid.Column)" Value="0"/><Setter Target="RecordButton.(Grid.ColumnSpan)" Value="1"/><Setter Target="RecordButton.HorizontalAlignment" Value="Left"/>
+              <Setter Target="CancelButton.(Grid.Row)" Value="0"/><Setter Target="CancelButton.(Grid.Column)" Value="2"/><Setter Target="CancelButton.(Grid.ColumnSpan)" Value="1"/><Setter Target="CancelButton.HorizontalAlignment" Value="Left"/>
+              <Setter Target="ElapsedText.(Grid.Row)" Value="0"/><Setter Target="ElapsedText.(Grid.Column)" Value="3"/><Setter Target="ElapsedText.(Grid.ColumnSpan)" Value="1"/>
+             </VisualState.Setters>
+            </VisualState>
+           </VisualStateGroup>
+          </VisualStateManager.VisualStateGroups>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Button x:Name="RecordButton" IsEnabled="False" Content="Start recording" Click="RecordButton_Click" AutomationProperties.Name="Start or stop recording" Style="{StaticResource AccentButtonStyle}" Padding="16,8"/>
+           <Button x:Name="CancelButton" Grid.Column="2" Content="Cancel recording" Click="CancelButton_Click" IsEnabled="False" Visibility="Collapsed" AutomationProperties.Name="Cancel the active recording or transcription"/>
+          <TextBlock x:Name="ElapsedText" Grid.Column="3" Text="00:00" VerticalAlignment="Center" FontSize="18" AutomationProperties.Name="Recording elapsed time"/>
+         </Grid>
+          <ProgressBar x:Name="AmplitudeBar" Foreground="{ThemeResource WdMicrophoneLiveBrush}" Minimum="0" Maximum="100" Value="0" AutomationProperties.Name="Microphone amplitude"/>
+          <TextBlock x:Name="PartialText" TextWrapping="Wrap" MaxLines="3" AutomationProperties.Name="Current partial transcript"/>
+          <TextBox x:Name="TranscriptBox" Header="Your transcript" PlaceholderText="Your completed local transcript appears here." AcceptsReturn="True" IsReadOnly="True" TextChanged="Transcript_TextChanged" TextWrapping="Wrap" MinHeight="150"/>
+          <Button x:Name="CopyTranscriptButton" Content="Copy transcript" Click="CopyTranscript_Click" IsEnabled="False" HorizontalAlignment="Left" AutomationProperties.Name="Copy transcript to clipboard"/>
+          <TextBlock x:Name="TranscriptCopyStatusText" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          <Button Content="View history" Click="RecordingHistory_Click" HorizontalAlignment="Left" AutomationProperties.Name="View saved transcript history"/>
+          <Button x:Name="ReviewRecoveryButton" Content="Open saved recordings" Click="ReviewRecovery_Click" HorizontalAlignment="Left" AutomationProperties.Name="Open saved recordings stored on this PC"/>
+        </StackPanel>
+       </Expander>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+    <Grid x:Name="HistoryPanel" Visibility="Collapsed">
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="18" Padding="0,0,0,24">
+       <TextBlock Text="History &amp; recovery" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <TextBlock x:Name="CurrentRecoveryActionStatus" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <Border x:Name="CurrentRecoverySection" Visibility="Collapsed" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="0,1,0,1" Padding="0,16">
+       <StackPanel Spacing="10">
+         <TextBlock Text="Current recording" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock x:Name="CurrentRecoveryHeading" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+         <TextBlock x:Name="CurrentRecoveryDetail" TextWrapping="Wrap"/>
+         <TextBlock x:Name="CurrentRecoveryStorage" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+         <TextBox x:Name="CurrentRecoveryText" Header="Transcript" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="220" Visibility="Collapsed"/>
+         <Button x:Name="CurrentRecoveryCopyButton" Content="Copy transcript" Click="CurrentRecoveryCopy_Click" HorizontalAlignment="Left" Visibility="Collapsed"/>
+         <TextBlock x:Name="CurrentRecoveryCopyStatus" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+         <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="RetryButton" Content="Retry transcription" Click="RetryButton_Click" Visibility="Collapsed"/>
+          <Button x:Name="CurrentRecoveryDiscardButton" Content="Discard recording" Click="CurrentRecoveryDiscard_Click" Visibility="Collapsed"/>
+         </StackPanel>
+         <Button x:Name="CurrentRecoveryStopButton" Content="Stop retry, keep audio" Click="CurrentRecoveryStop_Click" HorizontalAlignment="Left" Visibility="Collapsed"/>
+         <Button Content="Audio settings" Click="CurrentRecoveryAudio_Click" HorizontalAlignment="Left"/>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="18">
+        <StackPanel Spacing="12">
+         <TextBlock Text="Earlier-session recordings" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock Text="Interrupted recordings from an earlier app session stay in WhisperDesk's private local storage on this PC until you retry or discard them." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+         <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="RecoveryRefreshButton" Content="Refresh" Click="RecoveryRefresh_Click" AutomationProperties.Name="Refresh unfinished recordings"/>
+          <Button x:Name="RecoveryStopRetryButton" Content="Stop retry, keep audio" Click="RecoveryStopRetry_Click" Visibility="Collapsed"/>
+          <ProgressRing x:Name="RecoveryLoadingRing" Width="22" Height="22" IsActive="False" Visibility="Collapsed" AutomationProperties.Name="Loading unfinished recordings"/>
+         </StackPanel>
+         <TextBlock x:Name="RecoveryStatusText" Text="Unfinished recordings have not been checked." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+         <TextBlock x:Name="RecoveryActionStatusText" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+         <ListView x:Name="RecoveryList" SelectionMode="None" AutomationProperties.Name="Unfinished recordings">
+          <ListView.ItemTemplate>
+           <DataTemplate>
+            <Border BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="0,0,0,1" Padding="2,12">
+             <StackPanel Spacing="6">
+              <TextBlock Text="{Binding CreatedLabel}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding ProviderProfileLabel}" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding StateLabel}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding AvailabilityLabel}" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+               <Button Content="{Binding PrimaryActionLabel}" IsEnabled="{Binding ActionControlsEnabled}" Click="RecoveryPrimary_Click" Loaded="RecoveryPrimaryButton_Loaded" AutomationProperties.Name="Retry or finish cleanup for this unfinished recording"/>
+               <Button Content="Retry on CPU" IsEnabled="{Binding ActionControlsEnabled}" Click="RecoveryCpu_Click" Loaded="RecoveryCpuButton_Loaded" AutomationProperties.Name="Retry this unfinished recording on CPU using the same model" ToolTipService.ToolTip="Uses the same local model and leaves saved device settings unchanged. CPU processing may be slower."/>
+               <Button Content="Discard" IsEnabled="{Binding ActionControlsEnabled}" Click="RecoveryDiscard_Click" Loaded="RecoveryDiscardButton_Loaded" AutomationProperties.Name="Discard this unfinished recording"/>
+              </StackPanel>
+             </StackPanel>
+            </Border>
+           </DataTemplate>
+          </ListView.ItemTemplate>
+         </ListView>
+         <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="RecoveryPreviousButton" Content="Previous" Click="RecoveryPrevious_Click" IsEnabled="False" AutomationProperties.Name="Previous unfinished recordings page"/>
+          <Button x:Name="RecoveryNextButton" Content="Next" Click="RecoveryNext_Click" IsEnabled="False" AutomationProperties.Name="Next unfinished recordings page"/>
+          <TextBlock x:Name="RecoveryPageText" Text="First page" VerticalAlignment="Center" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+         </StackPanel>
+        </StackPanel>
+       </Border>
+       <TextBlock Text="Saved transcripts" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <TextBlock Text="Your original transcripts remain in History, including those inserted automatically." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+       <TextBox x:Name="HistorySearch" PlaceholderText="Search transcripts" TextChanged="HistorySearch_TextChanged"/>
+       <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button x:Name="HistoryRefreshButton" Content="Refresh" Click="HistoryRefresh_Click" AutomationProperties.Name="Refresh History"/>
+        <Button x:Name="HistoryLoadMoreButton" Content="Load older results" Click="HistoryLoadMore_Click" IsEnabled="False"/>
+       </StackPanel>
+       <TextBlock x:Name="HistoryBrowseStatus" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+       <ListView x:Name="HistoryList" MinHeight="320"><ListView.ItemTemplate><DataTemplate><StackPanel Padding="4,10" Spacing="6"><TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap"/><TextBlock Text="{Binding Detail}" Foreground="{ThemeResource WdTextSecondaryBrush}" FontSize="12"/><StackPanel Orientation="Horizontal" Spacing="8"><Button Content="Copy" Click="HistoryCopy_Click" Tag="{Binding Id}" IsEnabled="{Binding HasUsableText}"/><Button Content="Delete" Click="HistoryDelete_Click" Tag="{Binding Id}"/></StackPanel></StackPanel></DataTemplate></ListView.ItemTemplate></ListView>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+    <Grid x:Name="VocabularyPanel" Visibility="Collapsed"><ScrollViewer><StackPanel Spacing="14">
+     <TextBlock Text="Vocabulary" FontSize="28" FontWeight="SemiBold"/>
+     <TextBlock Text="Add words or phrases WhisperDesk should replace in your finished transcripts." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+     <Grid ColumnSpacing="10">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <ComboBox x:Name="VocabularyProfileBox" Header="Vocabulary profile" HorizontalAlignment="Stretch" SelectionChanged="VocabularyProfileBox_SelectionChanged"/>
+      <Button x:Name="NewProfileButton" Grid.Column="1" Content="New profile" Click="NewProfile_Click" VerticalAlignment="Bottom"/>
+     </Grid>
+     <StackPanel x:Name="NewProfilePanel" Visibility="Collapsed" Spacing="8">
+      <TextBox x:Name="NewProfileNameBox" Header="New profile name" MaxLength="256"/>
+      <TextBlock Text="Add an entry before switching profiles to keep this profile." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+      <StackPanel Orientation="Horizontal" Spacing="8"><Button x:Name="CreateProfileButton" Content="Create profile" Click="CreateProfile_Click"/><Button x:Name="CancelNewProfileButton" Content="Cancel" Click="CancelNewProfile_Click"/></StackPanel>
+     </StackPanel>
+     <TextBlock x:Name="VocabularyEditorModeText" Text="Add entry" FontSize="18" FontWeight="SemiBold"/>
+     <TextBox x:Name="SpokenBox" Header="When I say"/>
+     <TextBox x:Name="ReplacementBox" Header="Replace with"/>
+     <StackPanel Orientation="Horizontal" Spacing="8"><Button x:Name="SaveVocabularyButton" Content="Add entry" Click="SaveVocabulary_Click"/><Button x:Name="NewVocabularyButton" Content="New entry" Click="NewVocabulary_Click"/><Button x:Name="CancelVocabularyEditButton" Content="Cancel edit" Click="CancelVocabularyEdit_Click" Visibility="Collapsed"/></StackPanel>
+     <TextBlock x:Name="VocabularyStatusText" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+     <ListView x:Name="VocabularyList" HorizontalContentAlignment="Stretch">
+      <ListView.ItemContainerStyle>
+       <Style TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+       </Style>
+      </ListView.ItemContainerStyle>
+      <ListView.ItemTemplate><DataTemplate><StackPanel Spacing="8" Padding="4,8"><TextBlock Text="{Binding Label}" TextWrapping="Wrap"/><StackPanel Orientation="Horizontal" Spacing="8"><Button Content="Edit" Click="EditVocabulary_Click" Tag="{Binding Id}"/><Button Content="Delete" Click="DeleteVocabulary_Click" Tag="{Binding Id}"/></StackPanel></StackPanel></DataTemplate></ListView.ItemTemplate>
+     </ListView>
+    </StackPanel></ScrollViewer></Grid>
+    <Grid x:Name="SnippetsPanel" Visibility="Collapsed">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,8">
+        <TextBlock Text="Snippets" FontSize="28" FontWeight="SemiBold"/>
+        <TextBlock Text="Save reusable text here. Saved snippets appear in the clipboard palette, where you can preview and copy them while working." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14">
+         <StackPanel Spacing="4"><TextBlock Text="Example" FontWeight="SemiBold"/><TextBlock Text="Name: Follow-up email"/><TextBlock Text="Text: Thanks for the update — I’ll review this and reply tomorrow." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/><TextBlock Text="Create one below, save it, then open the palette from the tray to use it." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/></StackPanel>
+        </Border>
+       </StackPanel>
+     <StackPanel Grid.Row="1" Spacing="10" Margin="0,0,0,18">
+      <TextBox x:Name="SnippetNameBox" Header="Name" MaxLength="200"/>
+      <TextBox x:Name="SnippetContentBox" Header="Reusable text" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" MaxHeight="160" MaxLength="100000"/>
+      <StackPanel Orientation="Horizontal" Spacing="10"><Button x:Name="SaveSnippetButton" Content="Save snippet" Click="SaveSnippet_Click"/><Button x:Name="NewSnippetButton" Content="New snippet" Click="NewSnippet_Click"/></StackPanel>
+     </StackPanel>
+     <ListView Grid.Row="2" x:Name="SnippetsList" SelectionChanged="SnippetsList_SelectionChanged">
+      <ListView.ItemTemplate><DataTemplate><StackPanel Spacing="6" Padding="4,10">
+       <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding DisplayContent}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>
+       <StackPanel Orientation="Horizontal" Spacing="8"><Button Content="Copy" Click="CopySnippet_Click" IsEnabled="{Binding HasUsableText}"/><Button Content="Delete" Click="DeleteSnippet_Click"/></StackPanel>
+      </StackPanel></DataTemplate></ListView.ItemTemplate>
+     </ListView>
+    </Grid>
+    <Grid x:Name="ModelsPanel" Visibility="Collapsed">
+     <ScrollViewer x:Name="ModelsScrollViewer" IsTabStop="True" AutomationProperties.Name="Speech models settings" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+      <StackPanel Spacing="20" Padding="0,0,0,20">
+       <StackPanel Spacing="8">
+        <TextBlock x:Name="ModelPageHeading" Text="Speech models" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="Choose the model used for local dictation. Downloads start only when you choose them." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+       </StackPanel>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="14">
+         <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Nemotron English" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Border Grid.Column="1" Background="{ThemeResource WdBadgeBackgroundBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8,3" VerticalAlignment="Top"><TextBlock Text="Preview" Foreground="{ThemeResource WdTextPrimaryBrush}"/></Border>
+         </Grid>
+         <TextBlock Text="English · 700 MB" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+         <TextBlock x:Name="ModelAvailabilityText" Text="Checking model availability…" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Speech model availability"/>
+         <TextBlock x:Name="ModelStatusText" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Speech model operation status"/>
+         <TextBlock x:Name="ModelEngineAttentionText" Visibility="Collapsed" Text="{Binding Text, ElementName=RuntimeStatusText, Mode=OneWay}" TextWrapping="Wrap"/>
+         <ProgressBar x:Name="ModelProgress" Visibility="Collapsed" Height="6" AutomationProperties.Name="Speech model download progress"/>
+         <StackPanel Spacing="8">
+          <Button x:Name="DownloadModelButton" Visibility="Collapsed" Click="DownloadModel_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Content="Download model · 700 MB" AutomationProperties.Name="Download or resume Nemotron English"/>
+          <Button x:Name="UseBuiltinRuntimeButton" Visibility="Collapsed" Click="UseBuiltinRuntime_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Content="Set up dictation" AutomationProperties.Name="Set up on-device dictation for first-time recording"/>
+          <Button x:Name="UseModelButton" Visibility="Collapsed" Click="UseModel_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Content="Use this model" AutomationProperties.Name="Use Nemotron English for an existing setup"/>
+          <Button x:Name="ReuseExistingModelButton" Visibility="Collapsed" Click="ReuseExistingModel_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Content="Use model found on this PC"/>
+          <Button x:Name="ReviewModelSettingsButton" Visibility="Collapsed" Click="ReviewModelSettings_Click" IsEnabled="False" HorizontalAlignment="Left" Content="Review engine settings"/>
+          <Button x:Name="CheckModelEngineButton" Visibility="Collapsed" Click="RefreshRuntimeStatus_Click" IsEnabled="False" HorizontalAlignment="Left" Content="Check speech engine"/>
+          <TextBlock x:Name="ModelSetupHintText" Visibility="Collapsed" Text="Uses this verified model for local dictation. Recording starts only when you ask." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+          <Button x:Name="ChooseExistingModelButton" Visibility="Collapsed" Content="Choose an existing model file" Click="ChooseExistingModel_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+          <TextBlock Visibility="{Binding Visibility, ElementName=ChooseExistingModelButton, Mode=OneWay}" Text="Makes a verified local copy (about 700 MB) and keeps your original file." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+          <Button x:Name="CancelModelButton" Visibility="Collapsed" Content="Cancel" Click="CancelModel_Click" IsEnabled="False" HorizontalAlignment="Left" AutomationProperties.Name="Cancel model download or check"/>
+         </StackPanel>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+    <Grid x:Name="SettingsPanel" Visibility="Collapsed"><ScrollViewer x:Name="SettingsScrollViewer" Loaded="SettingsPanel_Loaded"><StackPanel Spacing="14">
+     <TextBlock x:Name="SettingsPageTitle" Text="Shortcuts" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBox x:Name="SettingsSearchBox" Header="Find a setting" PlaceholderText="Search microphone, shortcut, license…" MaxLength="128" TextChanged="SettingsSearchBox_TextChanged" AutomationProperties.Name="Find a setting"/>
+     <TextBlock Text="Search looks only at setting names and descriptions on this device." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+     <ListView x:Name="SettingsSearchResults" Visibility="Collapsed" SelectionMode="None" IsItemClickEnabled="True" ItemClick="SettingsSearchResults_ItemClick" MaxHeight="240" AutomationProperties.Name="Matching settings sections">
+      <ListView.ItemTemplate><DataTemplate><StackPanel Padding="4,8" Spacing="4">
+       <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <TextBlock Text="{Binding Description}" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+      </StackPanel></DataTemplate></ListView.ItemTemplate>
+     </ListView>
+     <TextBlock x:Name="SettingsSearchStatusText" Visibility="Collapsed" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Settings search status"/>
+
+     <Border x:Name="DictationSettingsSection" Visibility="Collapsed">
+      <StackPanel Spacing="10" Padding="0,8,0,12">
+       <TextBlock x:Name="ShortcutPauseStatusText" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock x:Name="ShortcutReadinessText" Text="Checking dictation setup…" TextWrapping="Wrap" AutomationProperties.Name="Dictation setup status"/>
+       <Button x:Name="ShortcutSetupButton" Content="Set up dictation" Click="RecordingSetup_Click" HorizontalAlignment="Left" Visibility="Collapsed"/>
+
+       <CheckBox x:Name="HotkeyBox" Content="Enable global recording shortcut" Click="HotkeyDraft_Changed"/>
+       <TextBox x:Name="HotkeyChordBox" Header="Recording shortcut" PlaceholderText="F9 or Ctrl+Alt+Space" TextChanged="HotkeyDraft_Changed"/>
+       <Button x:Name="CaptureHotkeyButton" Content="Press keys to change…" Click="CaptureHotkey_Click" HorizontalAlignment="Left" AutomationProperties.Name="Assign recording shortcut by pressing keys"/>
+       <ComboBox x:Name="HotkeyModeBox" Header="Shortcut behavior" SelectionChanged="HotkeyDraft_Changed"><ComboBoxItem Content="Press once to start or stop" Tag="toggle"/><ComboBoxItem Content="Hold to record" Tag="hold"/></ComboBox>
+       <Button x:Name="SaveHotkeyButton" Content="Save shortcut" Click="SaveHotkey_Click" HorizontalAlignment="Left"/>
+       <TextBlock x:Name="ShortcutStatus" Text="Global shortcut: checking…" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock Text="Use Ctrl or Alt with a key, or use a function key by itself (F1–F11 or F13–F24). F12 is reserved." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
+        <StackPanel Spacing="10">
+         <TextBlock Text="Hold Right Ctrl to speak" FontSize="18" FontWeight="SemiBold"/>
+         <CheckBox x:Name="RightCtrlHoldBox" Content="Enable Right Ctrl hold" IsChecked="False" IsEnabled="False"/>
+         <TextBlock Text="Hold Right Ctrl alone to dictate and release it to finish. Pressing another key cancels dictation; Ctrl combinations keep working. Release Right Ctrl once after enabling or resuming to arm it. A hold cancels after 30 minutes." TextWrapping="Wrap"/>
+         <Expander Header="Keyboard privacy details" IsExpanded="False"><TextBlock Text="WhisperDesk does not retain the keys you type while listening for the configured shortcut." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/></Expander>
+         <StackPanel Spacing="8">
+          <Button x:Name="SaveRightCtrlButton" Content="Save preference" Click="SaveRightCtrl_Click" IsEnabled="False" HorizontalAlignment="Stretch"/>
+          <Button x:Name="DisableRightCtrlButton" Content="Disable now" Click="DisableRightCtrl_Click" IsEnabled="False" HorizontalAlignment="Stretch"/>
+         </StackPanel>
+         <TextBlock x:Name="RightCtrlStatusText" Text="Right Ctrl hold is off." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Right Ctrl hold status"/>
+        </StackPanel>
+       </Border>
+       <Border BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+        <StackPanel Spacing="10">
+         <TextBlock Text="Clipboard palette" FontSize="18" FontWeight="SemiBold"/>
+         <CheckBox x:Name="PaletteShortcutEnabledBox" Content="Enable clipboard palette shortcut" IsEnabled="False"/>
+         <TextBox x:Name="PaletteShortcutChordBox" Header="Palette shortcut" PlaceholderText="Ctrl+Alt+V" IsEnabled="False"/>
+         <Button x:Name="CapturePaletteHotkeyButton" Content="Press keys to change…" Click="CapturePaletteHotkey_Click" HorizontalAlignment="Left" IsEnabled="False" AutomationProperties.Name="Assign palette shortcut by pressing keys"/>
+         <TextBlock Text="Opens saved transcriptions and snippets. Choose Copy, or Apply when a supported field is available. This does not monitor the system clipboard. Choose a combination different from your recording shortcut." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <Button x:Name="SavePaletteShortcutButton" Content="Save palette shortcut" Click="SavePaletteShortcut_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <TextBlock x:Name="PaletteShortcutStatusText" Text="Palette shortcut has not been checked." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </Border>
+
+
+     <Border x:Name="OutputSettingsSection" Visibility="Collapsed"><StackPanel Spacing="12">
+       <StackPanel x:Name="DictationOutputControls" Spacing="10">
+        <ComboBox x:Name="DictationOutputModeBox" Header="After dictation" IsEnabled="False" HorizontalAlignment="Stretch" SelectionChanged="DictationOutputMode_Changed">
+         <ComboBoxItem Content="Save for Copy"/>
+         <ComboBoxItem Content="Insert automatically"/>
+        </ComboBox>
+        <TextBlock Text="Save for Copy keeps text in History and the clipboard palette. It changes your clipboard only when you choose Copy." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        <TextBlock Text="With Insert automatically selected, WhisperDesk tries to put your transcript in the field you focused when recording started. Your original transcript is saved in History. If insertion cannot be confirmed, check the field before copying it again. Recordings started from the tray or Test dictation are saved for Copy." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+         <Button x:Name="SaveDictationOutputButton" Content="Save output choice" Click="SaveDictationOutput_Click" IsEnabled="False"/>
+         <Button x:Name="DiscardDictationOutputButton" Content="Discard changes" Click="DiscardDictationOutput_Click" IsEnabled="False"/>
+        </StackPanel>
+        <TextBlock x:Name="DictationOutputStatusText" Text="Output choice has not been loaded." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Dictation output status"/>
+       </StackPanel>
+       <Expander Header="Cleanup and smart spacing" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <StackPanel Spacing="10">
+         <CheckBox x:Name="CleanupEnabledBox" Content="Enable application-aware cleanup" IsEnabled="False" Click="CleanupDraft_Changed"/>
+         <CheckBox x:Name="SmartSpacingEnabledBox" Content="Use smart spacing when cleanup is enabled" IsEnabled="False" Click="CleanupDraft_Changed"/>
+         <TextBlock Text="Smart spacing adjusts spaces at the insertion point. It is kept off in terminals, code editors and excluded applications. These preferences do not change Transcript, History or Copy." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <TextBlock Text="These rules apply only when insertion is enabled and the destination is supported. Stored edit instructions are inactive and are not applied to dictation." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <TextBlock Text="App rules" FontSize="16" FontWeight="SemiBold"/>
+         <TextBlock Text="Use an executable name such as notes.exe. Up to 64 applications. Changes take effect only after Save." TextWrapping="Wrap"/>
+         <ListView x:Name="CleanupRulesList" SelectionMode="None" IsEnabled="False" MaxHeight="420" HorizontalContentAlignment="Stretch">
+          <ListView.ItemTemplate>
+           <DataTemplate>
+            <StackPanel Spacing="6" Padding="0,8">
+             <TextBox Header="Executable name" Text="{Binding ProcessBasename, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="CleanupRuleText_Changed" AutomationProperties.Name="Cleanup rule executable name"/>
+             <CheckBox Content="Exclude this application from cleanup and smart spacing" IsChecked="{Binding Disabled, Mode=TwoWay}" Click="CleanupDraft_Changed"/>
+             <CheckBox x:Name="KeepCleanupInstructionBox" Content="Keep a stored edit instruction (inactive)" IsChecked="{Binding HasInstruction, Mode=TwoWay}" Click="CleanupDraft_Changed"/>
+             <TextBox Header="Stored edit instruction (inactive)" IsEnabled="{Binding IsChecked, ElementName=KeepCleanupInstructionBox}" Text="{Binding Instruction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="CleanupRuleText_Changed" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="4096" AutomationProperties.Name="Stored inactive cleanup instruction"/>
+             <Button Content="Remove app rule" Click="RemoveCleanupRule_Click" HorizontalAlignment="Left"/>
+            </StackPanel>
+           </DataTemplate>
+          </ListView.ItemTemplate>
+         </ListView>
+         <Button x:Name="AddCleanupRuleButton" Content="Add app rule" Click="AddCleanupRule_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <Button x:Name="SaveCleanupSettingsButton" Content="Save cleanup preferences" Click="SaveCleanupSettings_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <Button x:Name="DiscardCleanupDraftButton" Content="Discard unsaved cleanup changes" Click="DiscardCleanupDraft_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <Button x:Name="ResetCleanupDraftButton" Content="Restore cleanup defaults" Click="ResetCleanupDraft_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <TextBlock x:Name="CleanupSaveStatusText" Text="Cleanup preferences have not been loaded." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Cleanup preferences save status"/>
+        </StackPanel>
+       </Expander>
+       <Expander Header="Grammar for automatic insertion" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <StackPanel Spacing="10">
+         <StackPanel x:Name="ControlledInsertionPanel" Spacing="8" Visibility="Collapsed">
+          <TextBlock Text="Controlled insertion engineering preview" FontSize="18" FontWeight="SemiBold"/>
+          <TextBlock x:Name="ControlledInsertionInstructions" Text="Save grammar Off below, then start the controlled target. Focus that target and use your recording shortcut. This preview cannot type into other applications." TextWrapping="Wrap"/>
+          <Button x:Name="StartControlledInsertionTargetButton" Content="Start controlled insertion target" Click="StartControlledInsertionTarget_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+          <TextBlock x:Name="ControlledInsertionStatus" Text="Save grammar Off before starting the controlled target." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          <TextBlock x:Name="ControlledInsertionResult" Text="No insertion attempted." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+         </StackPanel>
+         <CheckBox x:Name="GrammarEnabledBox" Content="Enable grammar for automatic insertion" IsChecked="True" IsEnabled="False" Click="GrammarDraft_Changed"/>
+         <ComboBox x:Name="GrammarLevelBox" Header="Grammar level" IsEnabled="False" SelectionChanged="GrammarDraft_SelectionChanged">
+          <ComboBoxItem Content="Medium" Tag="medium"/>
+          <ComboBoxItem Content="High — may replace spelling" Tag="high"/>
+         </ComboBox>
+         <TextBlock Text="Ordered custom words" FontWeight="SemiBold"/>
+         <TextBlock Text="Each row is preserved exactly. Vocabulary replacement values from every profile also contribute to the grammar dictionary." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <ListView x:Name="GrammarCustomWordsList" SelectionMode="None" IsEnabled="False" MaxHeight="240">
+          <ListView.ItemTemplate>
+           <DataTemplate>
+            <Grid ColumnSpacing="8" Padding="0,4">
+             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+             <TextBox Text="{Binding Value}" TextChanged="GrammarWord_TextChanged" AcceptsReturn="True" TextWrapping="Wrap" AutomationProperties.Name="Grammar custom word"/>
+             <Button Grid.Column="1" Content="Remove" Click="RemoveGrammarWord_Click" AutomationProperties.Name="Remove grammar custom word"/>
+            </Grid>
+           </DataTemplate>
+          </ListView.ItemTemplate>
+         </ListView>
+         <Button x:Name="AddGrammarWordButton" Content="Add custom word" Click="AddGrammarWord_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <Button x:Name="SaveGrammarSettingsButton" Content="Save grammar settings" Click="SaveGrammarSettings_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+         <TextBlock x:Name="GrammarSaveStatusText" Text="Grammar settings have not been loaded." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Grammar settings save status"/>
+         <TextBlock Text="Only automatic insertion may be polished. Transcript, History, recovery, and Copy always retain the original." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+        </StackPanel>
+       </Expander>
+      </StackPanel>
+     </Border>
+     <Border x:Name="AppearanceSettingsSection" Visibility="Collapsed">
+      <StackPanel Spacing="12">
+       <ComboBox x:Name="AppearanceThemeBox" Header="Color theme" IsEnabled="False" SelectionChanged="AppearanceTheme_SelectionChanged" HorizontalAlignment="Stretch">
+        <ComboBoxItem Content="Follow Windows"/>
+        <ComboBoxItem Content="Light"/>
+        <ComboBoxItem Content="Dark"/>
+       </ComboBox>
+       <TextBlock Text="High contrast uses your Windows accessibility colors." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+       <Button x:Name="SaveAppearanceButton" Content="Save appearance" Click="SaveAppearance_Click" IsEnabled="False" Visibility="Collapsed" HorizontalAlignment="Left"/>
+       <TextBlock x:Name="AppearanceStatusText" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+     </Border>
+     <Expander x:Name="AdvancedDictationSection" Visibility="Collapsed" IsExpanded="True" IsTabStop="True" HorizontalAlignment="Stretch" AutomationProperties.Name="Advanced dictation options">
+      <Expander.Header><TextBlock Text="Advanced dictation options" Style="{StaticResource SettingsSectionTitleStyle}"/></Expander.Header>
+      <StackPanel Spacing="10" Padding="0,8,0,12">
+       <ComboBox x:Name="ProviderBox" Header="Provider" SelectionChanged="ProviderBox_SelectionChanged"><ComboBoxItem Content="Nemotron CLI preview" Tag="Nemo"/><ComboBoxItem Content="whisper.cpp" Tag="WhisperCpp"/><ComboBoxItem Content="Native streaming (Nemotron preview)" Tag="NemoNative"/></ComboBox>
+       <ComboBox x:Name="ProfileBox" Header="Vocabulary profile" SelectionChanged="ProfileBox_SelectionChanged"/>
+       <TextBlock x:Name="GrammarOperationStatusText" Text="Unavailable - Automatic insertion is not initialized." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Grammar and automatic insertion status"/>
+      </StackPanel>
+     </Expander>
+
+     <Expander Visibility="Collapsed" x:Name="AdvancedSettingsSection" IsExpanded="False" IsTabStop="True" HorizontalAlignment="Stretch" AutomationProperties.Name="Advanced: Custom runtime configuration and offline license controls.">
+      <Expander.Header><StackPanel Spacing="3"><TextBlock Text="Custom runtime and license" Style="{StaticResource SettingsSectionTitleStyle}"/><TextBlock Text="Custom runtime configuration and offline license controls." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/></StackPanel></Expander.Header>
+      <StackPanel Spacing="10" Padding="0,8,0,12">
+       <TextBlock Text="Custom runtime settings are advanced, non-default configuration." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+       <Expander Header="Speech engine and model proof" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="Speech engine and model technical details">
+        <StackPanel Spacing="14">
+         <TextBlock Text="On-device speech components and model verification details." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <TextBlock x:Name="RuntimeStatusText" Text="Local speech components have not been checked. Choose Check components." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="On-device dictation setup status"/>
+         <TextBlock x:Name="BuiltinSetupExplanationText" Text="First-time setup keeps existing choices unchanged." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <Button x:Name="RefreshRuntimeButton" Content="Check components" Click="RefreshRuntimeStatus_Click" IsEnabled="False" HorizontalAlignment="Left" AutomationProperties.Name="Check local speech components"/>
+         <Expander Header="Verification details" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="Speech model and local engine verification details">
+          <StackPanel Spacing="10">
+           <TextBlock Text="Nemotron English 0.6B Q8 · nemotron-en-0.6b-q8" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+           <TextBlock Text="699,872,960 bytes · 699.9 MB (667.5 MiB)" TextWrapping="Wrap"/>
+           <TextBlock Text="The selected file must pass exact size and SHA-256 checks before use. Recording also requires a compatible, verified local engine." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+           <TextBlock Text="File: nemotron-speech-streaming-en-0.6b.q8_0.gguf" TextWrapping="WrapWholeWords" IsTextSelectionEnabled="True"/>
+           <TextBlock Text="SHA-256: d9a01898d2a611c8764e23a1c2f45e70bbd5a425dc4de93692ac951dd603812d" TextWrapping="WrapWholeWords" IsTextSelectionEnabled="True"/>
+           <TextBox x:Name="PinnedModelDestinationText" Header="Pinned download destination (read-only)" IsReadOnly="True" TextWrapping="Wrap" AutomationProperties.Name="Pinned Nemotron download destination, read only"/>
+           <TextBox Header="Selected model path (read-only)" Text="{Binding Text, ElementName=ModelBox, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" AutomationProperties.Name="Selected model path, read only"/>
+           <TextBox x:Name="EffectiveHostText" Header="Effective built-in host (read-only)" IsReadOnly="True" TextWrapping="Wrap" AutomationProperties.Name="Effective built-in host path, read only"/>
+           <TextBox x:Name="EffectiveRuntimeText" Header="Effective built-in runtime directory (read-only)" IsReadOnly="True" TextWrapping="Wrap" AutomationProperties.Name="Effective built-in runtime directory, read only"/>
+           <HyperlinkButton NavigateUri="https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"><TextBlock Text="Provider model card" TextWrapping="Wrap"/></HyperlinkButton>
+           <HyperlinkButton NavigateUri="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"><TextBlock Text="NVIDIA Open Model License" TextWrapping="Wrap"/></HyperlinkButton>
+           <TextBlock Text="Before downloading, WhisperDesk asks permission to contact Hugging Face and its CDN for model files. Audio and transcripts are not sent." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+           <TextBlock Text="Built-in CPU processing is requested; the actual backend is confirmed when recording starts. Choosing this setup does not start the microphone." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+          </StackPanel>
+         </Expander>
+        </StackPanel>
+       </Expander>
+       <TextBox x:Name="RuntimeBox" Header="CLI runtime executable (Nemo / whisper.cpp)" TextChanged="Setting_TextChanged"/>
+       <TextBox x:Name="NativeHostBox" Header="Native streaming host executable" TextChanged="Setting_TextChanged"/>
+       <TextBox x:Name="NativeRuntimeBox" Header="Native streaming runtime directory" TextChanged="Setting_TextChanged"/>
+       <TextBox x:Name="ExpectedBytesBox" Header="Expected model bytes (positive trusted value)" TextChanged="Setting_TextChanged"/>
+       <TextBox x:Name="RequestedDeviceBox" Header="Requested processing: CPU = -1, GPU device = 0–32" TextChanged="Setting_TextChanged"/>
+       <TextBlock Text="Actual backend unavailable. A GPU index is a request, not confirmed GPU processing. Custom runtime paths and provenance are user-configured and unverified." TextWrapping="Wrap"/>
+       <TextBox x:Name="ModelBox" Header="Local model file" TextChanged="Setting_TextChanged"/>
+       <TextBox x:Name="HashBox" Header="Expected model SHA-256" PlaceholderText="Required; never inferred from an unverified model" TextChanged="Setting_TextChanged"/>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderStrongBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="12">
+         <TextBlock Text="Offline license" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="Check or save an already device-bound license code using only local storage and local verification. Network activation and legacy-license import are unavailable. This preview is not license-enforced." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <PasswordBox x:Name="NativeLicenseCodeBox" Header="Device-bound license code" MaxLength="8192" PasswordRevealMode="Hidden" IsEnabled="False" AutomationProperties.Name="Device-bound offline license code"/>
+         <StackPanel Spacing="8">
+          <Button x:Name="CheckNativeLicenseButton" Content="Check saved license" Click="CheckNativeLicense_Click" IsEnabled="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Check saved offline license"/>
+          <Button x:Name="StoreNativeLicenseButton" Content="Save bound license" Click="StoreNativeLicense_Click" IsEnabled="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Save device-bound offline license"/>
+          <Button x:Name="RemoveNativeLicenseButton" Content="Remove saved copy" Click="RemoveNativeLicense_Click" IsEnabled="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Remove native saved license copy"/>
+          <Button x:Name="CancelNativeLicenseButton" Content="Cancel" Click="CancelNativeLicense_Click" IsEnabled="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Cancel offline license action"/>
+         </StackPanel>
+         <TextBlock x:Name="NativeLicenseStatusText" Text="No native license check has been run." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Offline license status"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </Expander>
+    </StackPanel></ScrollViewer></Grid>
+    <Grid x:Name="GetStartedPanel" Visibility="Collapsed">
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16" Padding="0,0,0,20">
+       <TextBlock Text="Setup help" FontSize="28" FontWeight="SemiBold"/>
+       <TextBlock Text="Use the local model, choose a microphone, save the effective shortcut, then dictate into a text field in the app you already use. WhisperDesk stays in the tray while you work." TextWrapping="Wrap" FontSize="18"/>
+       <TextBlock Text="Audio and transcripts stay on this device with the local recorder. Model downloads start only when you choose them on Models." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="10">
+         <TextBlock Text="1. Choose a local speech model" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock x:Name="GuideSetupCopyText" TextWrapping="Wrap"/>
+         <TextBlock x:Name="GuideSetupStatusText" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <StackPanel Spacing="8">
+          <Button x:Name="GuideOpenModelsButton" Content="Open Models" Click="GuideOpenModels_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Open Models for first dictation setup"/>
+          <Button x:Name="GuideReviewCustomButton" Content="Review custom settings" Click="GuideReviewCustom_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Review custom speech settings"/>
+         </StackPanel>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="10">
+         <TextBlock Text="2. Choose your microphone" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock Text="The microphone selector is at the top of Audio settings. Fresh setup uses the system default or sole device when available; an unavailable saved device is never silently replaced. Windows checks access when you start recording. If access is blocked, review Windows Settings &gt; Privacy &amp; security &gt; Microphone, then try again." TextWrapping="Wrap"/>
+         <TextBlock x:Name="GuideMicrophoneStatusText" TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <Button Content="Choose microphone" Click="GuideChooseMicrophone_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Choose a microphone in Audio"/>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="10">
+         <TextBlock Text="3. Save the effective recording shortcut" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock Text="The current binding and hold/toggle behavior are shown in Shortcuts. Press the keys you want, save them, and confirm the status says they are active." TextWrapping="Wrap"/>
+         <Button Content="Open Shortcuts" Click="GuideOpenShortcuts_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Open Shortcuts to set the recording shortcut"/>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="10">
+         <TextBlock Text="4. Dictate into your text field" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock Text="Open the app where you want to write, focus its text field, then use the saved shortcut and speak one sentence. The words should appear in that field. The optional Audio test remains available when diagnosing a microphone or model." TextWrapping="Wrap"/>
+         <Button Content="Open Audio" Click="GuideOpenDictate_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Open Audio for optional diagnostics"/>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceRaisedBrush}" BorderBrush="{ThemeResource WdBorderStrongBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="10">
+         <TextBlock Text="Current progress" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock x:Name="GuideProgressText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="First dictation progress"/>
+         <Button x:Name="GuideNextButton" Click="GuideNext_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+    <Grid x:Name="DataPanel" Visibility="Collapsed"><ScrollViewer><StackPanel Spacing="16">
+     <TextBlock Text="Import &amp; export" FontSize="28" FontWeight="SemiBold"/>
+     <TextBlock Text="Move your WhisperDesk data between installations. Choose what to include, then import from the old app, restore a WhisperDesk export, or save a private export. Nothing is uploaded." TextWrapping="Wrap"/>
+     <CheckBox x:Name="TransferHistoryBox" Content="Transcript history" IsChecked="False" AutomationProperties.Name="Import transcript history"/>
+     <CheckBox x:Name="TransferVocabularyBox" Content="Vocabulary" IsChecked="False" AutomationProperties.Name="Import vocabulary"/>
+     <CheckBox x:Name="TransferSnippetsBox" Content="Snippets" IsChecked="False" AutomationProperties.Name="Import snippets"/>
+     <CheckBox x:Name="TransferSettingsBox" Content="Preferences" IsChecked="False" AutomationProperties.Name="Include preferences" AutomationProperties.HelpText="Legacy preferences are reviewed individually. A native export contains only compatible preferences; restoring them pauses recording until WhisperDesk restarts."/>
+     <CheckBox x:Name="TransferLicenseBox" Content="Saved license (separate)" IsChecked="False" AutomationProperties.Name="Import saved legacy license" AutomationProperties.HelpText="The license code is never displayed and remains unchecked unless explicitly selected."/>
+     <StackPanel Orientation="Horizontal" Spacing="12"><Button x:Name="ImportDataButton" Content="Import from the old app…" Click="ImportData_Click"/><Button x:Name="RestoreDataButton" Content="Restore an export…" Click="RestoreData_Click"/><Button x:Name="ExportDataButton" Content="Export to a folder…" Click="ExportData_Click"/><Button x:Name="CancelDataButton" Content="Cancel transfer" Click="CancelData_Click" IsEnabled="False"/></StackPanel>
+     <Button x:Name="RetryLegacyReconciliationButton" Content="Reload affected imported state" Click="RetryLegacyReconciliation_Click" IsEnabled="False" HorizontalAlignment="Left" AutomationProperties.Name="Reload affected imported state"/>
+     <TextBlock x:Name="DataTransferStatus" TextWrapping="Wrap"/>
+     <TextBlock Text="Exports contain your selected text and are not encrypted. Keep them in a private location. Restoring adds content without deleting existing data; preferences are replaced only when selected." FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <Expander Header="Import and export details" IsExpanded="False">
+      <TextBlock Text="Import uses a private snapshot and leaves the original unchanged. Compatible preferences and saved license are reviewed as separate typed items; unsupported privacy, provider/model, microphone, paths, integrations, cloud consent, and recording controls remain in the legacy backup. Imported state is reloaded before writes and recording are restored." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+     </Expander>
+    </StackPanel></ScrollViewer></Grid>
+    <Grid x:Name="PrivacyPanel" Visibility="Collapsed" Loaded="PrivacyPanel_Loaded">
+     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <ScrollViewer x:Name="PrivacyScrollViewer" IsTabStop="True" AutomationProperties.Name="Privacy settings" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16" Padding="0,0,0,20">
+       <TextBlock x:Name="PrivacyPageHeading" Text="Privacy" FontSize="28" FontWeight="SemiBold"/>
+       <TextBlock Text="Processing happens on this PC with the configured local provider. Microphone audio and transcripts remain in local storage while a recording is active or retained for recovery; successful recordings are saved to History until you delete them or apply a retention cleanup. WhisperDesk does not silently upload or fall back to cloud processing." TextWrapping="Wrap" FontSize="18"/>
+       <TextBlock Text="Delete History from this page with retention cleanup. Export and restore are available in Data. Windows controls microphone permission." TextWrapping="Wrap"/>
+       <Expander Header="Technical status and diagnostics" IsExpanded="False">
+        <StackPanel Spacing="10">
+       <TextBlock Text="Wake-word support: pending validation. No always-listening wake-word component is active in this preview." TextWrapping="Wrap"/>
+       <TextBlock Text="Microphone permission is requested by Windows. WhisperDesk reports permission errors and does not change system privacy settings." TextWrapping="Wrap"/>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20" Margin="0,8,0,0">
+        <StackPanel Spacing="12">
+         <TextBlock Text="Cached privacy status" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="Cached settings intent and the latest recorder snapshot. This is not a device or network monitor." TextWrapping="Wrap"/>
+         <ListView x:Name="PrivacyStatusList" SelectionMode="None" IsItemClickEnabled="False">
+          <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,4"/></DataTemplate></ListView.ItemTemplate>
+         </ListView>
+        </StackPanel>
+       </Border>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="12">
+         <TextBlock Text="Safe diagnostic export" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="Create a bounded local file from the cached status above. The operation creates a local file; it does not send it to support." TextWrapping="Wrap"/>
+         <TextBlock Text="The Windows folder picker temporarily owns this window. Dismiss the picker to return to recording controls." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <TextBlock Text="You can return to Privacy to finish or cancel this export." TextWrapping="Wrap" Foreground="{ThemeResource WdTextSecondaryBrush}"/>
+         <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="CreateDiagnosticButton" Content="Create safe diagnostic file" Click="CreateDiagnostic_Click" IsEnabled="False"/>
+          <Button x:Name="DiagnosticCancelButton" Content="Cancel" Click="DiagnosticCancel_Click" IsEnabled="False"/>
+         </StackPanel>
+         <TextBlock x:Name="DiagnosticStatusText" Text="No safe diagnostic export is active." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Safe diagnostic export status"/>
+         <Border x:Name="DiagnosticConfirmationPanel" Visibility="Collapsed" Background="{ThemeResource WdSurfaceRaisedBrush}" BorderBrush="{ThemeResource WdBorderStrongBrush}" BorderThickness="1" CornerRadius="10" Padding="16" KeyDown="DiagnosticConfirmation_KeyDown">
+          <StackPanel Spacing="10">
+           <TextBlock Text="Confirm safe diagnostic file" FontSize="18" FontWeight="SemiBold"/>
+           <TextBlock Text="Destination" FontWeight="SemiBold"/>
+           <TextBlock x:Name="DiagnosticDestinationText" TextWrapping="WrapWholeWords" IsTextSelectionEnabled="True"/>
+           <TextBlock Text="Status captured for this export; later changes are not included." TextWrapping="Wrap" FontWeight="SemiBold"/>
+           <ListView x:Name="DiagnosticFrozenStatusList" SelectionMode="None" IsItemClickEnabled="False">
+            <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ListView.ItemTemplate>
+           </ListView>
+           <TextBlock x:Name="DiagnosticInsertionSummaryText" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+           <TextBlock Text="The file contains only schema/version and bounded categories for configuration/provider/runtime/model intent, requested device, last bundle inspection, recorder lifecycle/capture report, local-processing/model-download policy, unavailable observations, latest-recorder local usage, and the last insertion outcome shown above." TextWrapping="Wrap"/>
+           <TextBlock Text="Excluded: audio, transcript/partial text, clipboard/screen content, vocabulary/writing context, license/secrets, raw logs/exception text/stderr, paths/filenames, microphone/provider provenance and hardware/OS identifiers, hashes, counts/durations, timestamps, session/attempt IDs, and app/build version." TextWrapping="Wrap"/>
+           <TextBlock Text="The random filename and exact local path are not JSON fields. The random suffix only avoids collisions and does not encode a person, time, recording, session, or attempt. Maximum size: 2,048 UTF-8 bytes." TextWrapping="Wrap"/>
+           <TextBlock Text="Existing folder permissions control who can read this file. It is not encrypted by this export. A local folder may be synced or uploaded by other software; WhisperDesk cannot verify that." TextWrapping="Wrap"/>
+           <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button x:Name="DiagnosticConfirmationCreateButton" Content="Create safe diagnostic file" Click="DiagnosticConfirmationCreate_Click"/>
+            <Button x:Name="DiagnosticConfirmationCancelButton" Content="Cancel" Click="DiagnosticCancel_Click"/>
+           </StackPanel>
+          </StackPanel>
+         </Border>
+        </StackPanel>
+       </Border>
+       </StackPanel>
+       </Expander>
+       <Border Background="{ThemeResource WdSurfaceCardBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="20" Margin="0,8,0,0">
+        <StackPanel Spacing="12">
+         <TextBlock Text="Transcript history" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="History is kept forever unless you delete it. This cleanup runs once; future history will continue to be kept." TextWrapping="Wrap"/>
+         <RadioButton x:Name="KeepAllHistoryRadio" GroupName="HistoryRetention" Content="Keep all history" IsChecked="True" Checked="RetentionChoice_Changed"/>
+         <RadioButton x:Name="ReviewOlderHistoryRadio" GroupName="HistoryRetention" Content="Review history older than…" Checked="RetentionChoice_Changed"/>
+         <TextBox x:Name="RetentionDaysBox" Header="Whole elapsed 24-hour days (1–36,500)" PlaceholderText="Enter a whole number" TextChanged="RetentionDays_TextChanged" IsEnabled="False" AutomationProperties.Name="Age in whole elapsed 24-hour days"/>
+         <TextBlock Text="Choose a whole number from 1 through 36,500. The exact UTC cutoff and complete count appear before any deletion." Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap"/>
+         <Button x:Name="PreviewRetentionButton" Content="Preview cleanup" Click="PreviewRetention_Click" IsEnabled="False" HorizontalAlignment="Left"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+     <Border x:Name="RetentionStatusFooter" Grid.Row="1" Background="{ThemeResource WdSurfaceRaisedBrush}" BorderBrush="{ThemeResource WdBorderBrush}" BorderThickness="1,1,1,0" Padding="16,12" Visibility="Collapsed">
+      <StackPanel Spacing="9">
+       <TextBlock x:Name="RetentionCleanupStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="History cleanup status"/>
+       <TextBlock x:Name="RetentionRefreshErrorText" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock x:Name="RetentionReviewDisclosure" Visibility="Collapsed" Foreground="{ThemeResource WdTextSecondaryBrush}" TextWrapping="Wrap" Text="History uses the current search and a limited list. Later row presence or absence does not prove this cleanup attempt's outcome."/>
+       <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button x:Name="CancelRetentionButton" Content="Cancel cleanup" Click="CancelRetention_Click" IsEnabled="False" AutomationProperties.Name="Cancel history cleanup"/>
+        <Button x:Name="ReviewUnknownHistoryButton" Content="Refresh and view History" Click="ReviewUnknownHistory_Click" Visibility="Collapsed" IsEnabled="False"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </Grid>
+   </Grid>
+  </NavigationView>
+ </Grid>
+</Page>

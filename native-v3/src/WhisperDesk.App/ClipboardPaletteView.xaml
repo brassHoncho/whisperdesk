@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="WhisperDesk_App.ClipboardPaletteView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{ThemeResource WdTextPrimaryBrush}">
+    <Border Background="{ThemeResource WdSurfaceBaseBrush}"
+            BorderBrush="{ThemeResource WdBorderBrush}"
+            BorderThickness="1"
+            Padding="16">
+        <Grid RowSpacing="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBox x:Name="SearchBox"
+                     PlaceholderText="Search transcriptions and snippets"
+                     AutomationProperties.Name="Search saved text" />
+
+            <ListView x:Name="PaletteList"
+                      Grid.Row="1"
+                      SelectionMode="Single"
+                      IsItemClickEnabled="False"
+                      AutomationProperties.Name="Saved text results">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Spacing="3" Padding="6,5">
+                            <TextBlock Text="{Binding Title}"
+                                       FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="NoWrap" />
+                            <TextBlock Text="{Binding Text}"
+                                       MaxLines="2"
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Detail}"
+                                       FontSize="12"
+                                       Foreground="{ThemeResource WdTextSecondaryBrush}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <TextBox x:Name="SelectedTextPreview"
+                     Grid.Row="2"
+                     Header="Selected text"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     MaxHeight="110"
+                     AutomationProperties.Name="Full text for selected item" />
+
+            <Grid Grid.Row="3" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="4" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="ApplyStatusText" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{ThemeResource WdTextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+                <Button x:Name="CopyButton"
+                        Grid.Column="1"
+                        Content="Copy"
+                        IsEnabled="False" />
+                <Button x:Name="CloseButton"
+                        Grid.Column="3"
+                        Content="Close" />
+                <Button x:Name="ApplyButton" Grid.Column="2" Content="Apply" IsEnabled="False"
+                        AutomationProperties.Name="Apply selected text to the original field" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

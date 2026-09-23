@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-09-21",
+  "version": "2.6.0",
+  "source_commit": "8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "release_api": "https://api.github.com/repos/Automattic/harper/releases/tags/v2.6.0",
+  "release_asset_id": 456749364,
+  "archive": {
+    "name": "harper-ls-x86_64-pc-windows-msvc.zip",
+    "url": "https://github.com/Automattic/harper/releases/download/v2.6.0/harper-ls-x86_64-pc-windows-msvc.zip",
+    "bytes": 13288768,
+    "sha256": "96AF238C3DE2A53A2BCE08DDB56EEEF8E56FA39AD510C728DB791904C672A3D2",
+    "github_reported_digest": "sha256:96af238c3de2a53a2bce08ddb56eeef8e56fa39ad510c728db791904c672a3d2"
+  },
+  "executable": {
+    "archive_entry": "harper-ls.exe",
+    "bytes": 58918400,
+    "sha256": "2757AFD872A1572962659AAB2762CC55FB075DDE97D5FC59960111D01F1D2038",
+    "comparison": "Single archive entry streamed through SHA-256; identical to recovered runtime pin; downloaded executable not executed."
+  },
+  "source_files": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 292947,
+      "sha256": "A42696A938577F94C3700B6D5AA690FBFB0E27DE60FBD7DEF349FEDD7289DD41",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/Cargo.lock"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11343,
+      "sha256": "516659B5EBCA507444FA0FC6ED97A01863CE081C2A04771C6F0CD7BEFCEF1008",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/LICENSE"
+    },
+    {
+      "path": "harper-ls/Cargo.toml",
+      "bytes": 1834,
+      "sha256": "4B8EC33F5426811CEED5F9AAA0E3D6FF1B10CB4266BEC003E5D1B9AAA6390EEC",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-ls/Cargo.toml"
+    },
+    {
+      "path": "harper-core/Cargo.toml",
+      "bytes": 1544,
+      "sha256": "4CC60151D66D4354D664BD474B8D7E6C6B5CF0882BA9BC7E9D251346AB87467E",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-core/Cargo.toml"
+    },
+    {
+      "path": "harper-dictionary-wordlist/Cargo.toml",
+      "bytes": 458,
+      "sha256": "EBAC200D56A775C428EB0D92A4EC4542B95D770ECF964CE7D013B33A8C7BEF28",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-dictionary-wordlist/Cargo.toml"
+    },
+    {
+      "path": "harper-dictionary-wordlist/src/lib.rs",
+      "bytes": 3565,
+      "sha256": "3A70E0D349A8D95DFC594DFE8D5ACDF14C9275582816722B99D5CED9AD40227D",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-dictionary-wordlist/src/lib.rs"
+    },
+    {
+      "path": ".github/workflows/binaries.yml",
+      "bytes": 5493,
+      "sha256": "DD73B95AEFC5D1E09EFAB0BF8CA5C3774E6DC8C9F22D23E68E648D827BD25EF3",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/.github/workflows/binaries.yml"
+    },
+    {
+      "path": "harper-core/build.rs",
+      "bytes": 4804,
+      "sha256": "795D0F3161A10D6B6AC16FF84D04955929F9BF12A4C615CE93CEEA4C8B2543F9",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-core/build.rs"
+    },
+    {
+      "path": "harper-thesaurus/build.rs",
+      "bytes": 1028,
+      "sha256": "82970D98E51068828FCE271DD510BD167F2B84DF09DA0E6B11B67CBB0D75DED6",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/harper-thesaurus/build.rs"
+    },
+    {
+      "path": "packages/web/src/routes/docs/contributors/dictionary/+page.md",
+      "bytes": 2571,
+      "sha256": "7149ECADFE738D9C81BE7C8FBC37FDBC01BA06279027BFDA77AB85624AFD1527",
+      "url": "https://raw.githubusercontent.com/Automattic/harper/8d78fe55ba2bdc0349b75418d307cb3a35e474ed/packages/web/src/routes/docs/contributors/dictionary/+page.md"
+    }
+  ],
+  "notice_closure": "pending",
+  "limitations": [
+    "Archive comparison establishes official artifact identity, not reproducible source-to-binary linkage.",
+    "Cargo.lock is a full workspace lockfile, not a target-specific dependency closure.",
+    "Transitive crate licenses and embedded dictionary, thesaurus and trained-model data provenance remain to be reviewed.",
+    "This evidence does not enable production grammar or authorize redistribution."
+  ]
+}

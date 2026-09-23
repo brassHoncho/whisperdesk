@@ -1,0 +1,157 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+!native-v3/src/WhisperDesk.App/app.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node / React (for web-ui)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+build/
+dist/
+build-*/
+dist-*/
+*.exe
+*.msi
+*.zip
+installer_output/
+releases/
+
+# Large model files (GGUF LLMs — fetched/generated, not committed)
+*.gguf
+
+# Large media (onboarding videos and assets)
+*.mp4
+resources/onboarding_videos/
+
+# Agent tooling (not application code)
+.agents/
+
+# Training data (large, not shipped)
+scripts/training_data/
+
+# Data directories (user data, not code)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+build_log.txt
+/build_*.txt
+/installer_build.txt
+/installer_final.txt
+
+# Keys and secrets
+keys/
+*.key
+*.pem
+*.pfx
+
+# Temporary files
+*.tmp
+*.temp
+nul
+test_result.txt
+
+# Audio files (large)
+*.wav
+*.mp3
+*.flac
+!native-v3/src/WhisperDesk.App/Assets/Cues/recording-start.wav
+!native-v3/src/WhisperDesk.App/Assets/Cues/recording-stop.wav
+
+# Model files (very large)
+*.bin
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# Obsidian vault (user data)
+obsidian_vault/
+
+# Planning/scratch directories
+planning/
+plans/
+.claude/
+.tools/
+native-v3/**/bin/
+native-v3/**/obj/
+native-v3/artifacts/
+# Machine-specific private Voice Edit setup receipts (never source or release inputs).
+/.superpowers/sdd/OVERHAUL/private-runtime-*/
+
+# OS specific
+Thumbs.db
+desktop.ini
+
+# Weird pip artifacts
+=*
+
+# Server runtime
+server/data/
+server/*.log

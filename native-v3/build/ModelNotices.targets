@@ -1,0 +1,69 @@
+<Project>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\Notice.txt">
+      <Link>Notices\nemotron-en-0.6b-q8\Notice.txt</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\MODEL-CARD.md">
+      <Link>Notices\nemotron-en-0.6b-q8\MODEL-CARD.md</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Open-Model-License.pdf">
+      <Link>Notices\nemotron-en-0.6b-q8\NVIDIA-Open-Model-License.pdf</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Trustworthy-AI-Terms.pdf">
+      <Link>Notices\nemotron-en-0.6b-q8\NVIDIA-Trustworthy-AI-Terms.pdf</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\manifest.json">
+      <Link>Notices\nemotron-en-0.6b-q8\manifest.json</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="ValidateWhisperDeskModelNotices" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\Notice.txt')"
+           Text="Pinned Nemotron model Notice.txt is missing." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\MODEL-CARD.md')"
+           Text="Pinned Nemotron model MODEL-CARD.md is missing." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Open-Model-License.pdf')"
+           Text="Pinned NVIDIA Open Model License PDF is missing." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Trustworthy-AI-Terms.pdf')"
+           Text="Pinned NVIDIA Trustworthy AI Terms PDF is missing." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\manifest.json')"
+           Text="Pinned Nemotron model manifest is missing." />
+
+    <GetFileHash Files="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\Notice.txt" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskModelNoticeNoticeHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\MODEL-CARD.md" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskModelNoticeCardHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Open-Model-License.pdf" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskModelNoticeLicenseHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\NVIDIA-Trustworthy-AI-Terms.pdf" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskModelNoticeTermsHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(MSBuildThisFileDirectory)..\third-party\models\nemotron-en-0.6b-q8\manifest.json" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_WhisperDeskModelNoticeManifestHash" />
+    </GetFileHash>
+
+    <Error Condition="'%(_WhisperDeskModelNoticeNoticeHash.FileHash)' != '5fc60716a9ba57f3792e71ed776b4065671c64d0c2db716698f4d646ad833eb1'"
+           Text="Pinned Nemotron Notice.txt SHA256 does not match the manifest." />
+    <Error Condition="'%(_WhisperDeskModelNoticeCardHash.FileHash)' != '7701f4b2f1c16542c8ceb2b3a61dd144032898c17f4dc9cc1bbecda6972edec8'"
+           Text="Pinned Nemotron MODEL-CARD.md SHA256 does not match the manifest." />
+    <Error Condition="'%(_WhisperDeskModelNoticeLicenseHash.FileHash)' != '4d2fb590aa9b30c47f2058bff17291df7fa2aa0c1bd775a20703da9bb267cfab'"
+           Text="Pinned NVIDIA Open Model License PDF SHA256 does not match the manifest." />
+    <Error Condition="'%(_WhisperDeskModelNoticeTermsHash.FileHash)' != '18c09faa73a1521d9e68b4e1daff9a8380ced481b061ab6d1e3ffdffb1da91bd'"
+           Text="Pinned NVIDIA Trustworthy AI Terms PDF SHA256 does not match the manifest." />
+    <Error Condition="'%(_WhisperDeskModelNoticeManifestHash.FileHash)' != 'e8ed87ba219cbf5ddcdb58977f3c4b00497bf1d812150f6343d90609d4203e96'"
+           Text="Pinned Nemotron model manifest SHA256 does not match the compiled pin." />
+  </Target>
+</Project>

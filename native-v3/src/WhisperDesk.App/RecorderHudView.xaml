@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="WhisperDesk_App.RecorderHudView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{ThemeResource WdTextPrimaryBrush}">
+    <UserControl.Resources>
+        <Style x:Key="NeutralWaveBarStyle" TargetType="Rectangle">
+            <Setter Property="Width" Value="3" />
+            <Setter Property="Height" Value="2" />
+            <Setter Property="RadiusX" Value="1.5" />
+            <Setter Property="RadiusY" Value="1.5" />
+            <Setter Property="Fill" Value="{ThemeResource WdBorderStrongBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="LiveWaveBarStyle" TargetType="Rectangle" BasedOn="{StaticResource NeutralWaveBarStyle}">
+            <Setter Property="Fill" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+        </Style>
+        <Style x:Key="ListeningLabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{ThemeResource WdSurfaceBaseBrush}">
+    <Border Background="{ThemeResource WdSurfaceCardBrush}"
+            BorderBrush="{ThemeResource WdBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="10"
+            Padding="10,7">
+        <Grid RowSpacing="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StateText"
+                           Text="Ready"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           MaxLines="2"
+                           VerticalAlignment="Center"
+                           AutomationProperties.Name="Recorder state: Ready"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="ElapsedText"
+                           Grid.Column="1"
+                           Text="00:00"
+                           FontSize="13"
+                           VerticalAlignment="Center"
+                           AutomationProperties.Name="Recording elapsed time" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnSpacing="8" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel x:Name="WaveformPanel"
+                            Width="140"
+                            Height="26"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Left"
+                            Spacing="2"
+                            IsHitTestVisible="False"
+                            AutomationProperties.AccessibilityView="Raw" />
+                <Button x:Name="PrimaryButton"
+                        Grid.Column="1"
+                        MinWidth="0"
+                        Padding="10,4"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed" />
+                <Button x:Name="SecondaryButton"
+                        Grid.Column="2"
+                        MinWidth="0"
+                        Padding="10,4"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed" />
+            </Grid>
+        </Grid>
+    </Border>
+    </Grid>
+</UserControl>

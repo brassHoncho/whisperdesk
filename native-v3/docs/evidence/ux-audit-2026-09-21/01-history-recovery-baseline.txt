@@ -1,0 +1,127 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					33 pane
+						34 text History & recovery
+						35 text Recording needs attention ID: CurrentRecoveryHeading
+						36 text This audio cannot be retried. You can discard the retained recording. ID: CurrentRecoveryDetail
+						37 text Audio is stored locally on this PC. ID: CurrentRecoveryStorage
+						38 button Discard recording ID: CurrentRecoveryDiscardButton
+						39 button Review audio settings
+						40 text Unfinished recordings
+						41 text Interrupted recordings stay in WhisperDesk's private local storage on this PC until you retry or discard them.
+						42 button Refresh unfinished recordings ID: RecoveryRefreshButton
+						43 text No unfinished recordings were found on this page. ID: RecoveryStatusText
+						44 list Unfinished recordings ID: RecoveryList
+						45 button (disabled) Previous unfinished recordings page ID: RecoveryPreviousButton
+						46 button (disabled) Next unfinished recordings page ID: RecoveryNextButton
+						47 text First page ID: RecoveryPageText
+						48 text Saved transcripts
+						49 text History and Copy retain each original transcript. Local grammar is used only for an eligible automatic insertion attempt.
+						50 edit (settable, string) Search transcripts ID: HistorySearch
+						51 button Refresh History ID: HistoryRefreshButton
+						52 button (disabled) Load older results ID: HistoryLoadMoreButton
+						53 text 3 transcripts loaded. End of results. ID: HistoryBrowseStatus
+						54 list ID: HistoryList
+							55 list item (selectable) 9/21/2026 7:03 PM · nemo-streaming ·
+								56 text
+								57 text 9/21/2026 7:03 PM · nemo-streaming
+								58 button Copy
+								59 button Delete
+							60 list item (selectable) 9/21/2026 7:03 PM · nemo-streaming ·
+								61 text
+								62 text 9/21/2026 7:03 PM · nemo-streaming
+								63 button Copy
+								64 button Delete
+							65 list item (selectable) 9/21/2026 7:03 PM · nemo-streaming ·
+								66 text
+								67 text 9/21/2026 7:03 PM · nemo-streaming
+								68 button Copy
+								69 button Delete
+						70 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Recording needs attention
+This audio cannot be retried. You can discard the retained recording.
+Audio is stored locally on this PC.
+Discard recording
+Review audio settings
+Unfinished recordings
+Interrupted recordings stay in WhisperDesk's private local storage on this PC until you retry or discard them.
+Refresh
+No unfinished recordings were found on this page.
+Previous
+Next
+First page
+Saved transcripts
+History and Copy retain each original transcript. Local grammar is used only for an eligible automatic insertion attempt.
+Search transcripts
+Load older results
+3 transcripts loaded. End of results.
+9/21/2026 7:03 PM · nemo-streaming
+Copy
+Delete
+```

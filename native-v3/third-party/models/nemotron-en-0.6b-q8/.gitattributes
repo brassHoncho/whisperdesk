@@ -1,0 +1,6 @@
+# Preserve downloaded and pinned notice bytes across Windows checkouts.
+# The unmodified upstream card also retains upstream whitespace.
+MODEL-CARD.md -text -whitespace
+Notice.txt -text
+*.pdf -text
+manifest.json text eol=lf

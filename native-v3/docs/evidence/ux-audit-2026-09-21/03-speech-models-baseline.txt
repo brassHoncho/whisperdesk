@@ -1,0 +1,89 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					105 pane Speech models settings ID: ModelsScrollViewer
+						106 text Speech models ID: ModelPageHeading
+						107 text Choose the model used for local dictation. Downloads start only when you choose them.
+						108 text Nemotron English
+						109 text Preview
+						110 text English · 700 MB
+						111 text Speech model availability ID: ModelAvailabilityText
+						112 text Speech model operation status ID: ModelStatusText
+						113 button Nemotron English technical details
+							114 text Technical details
+						115 button Speech engine details
+							116 text Speech engine details
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Choose the model used for local dictation. Downloads start only when you choose them.
+Nemotron English
+Preview
+English · 700 MB
+Downloaded and selected
+Model selected. Choose your microphone in Audio, then use your recording shortcut or the tray menu.
+Technical details
+Speech engine details
+```

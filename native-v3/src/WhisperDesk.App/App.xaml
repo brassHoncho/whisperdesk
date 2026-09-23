@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="WhisperDesk_App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WhisperDesk_App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- Follow Windows by default. Keep native control resources intact,
+                     including their focus, selection, disabled and high-contrast states.
+                     The opaque base also backs the separate recorder window. -->
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="WdSurfaceBaseBrush" Color="{ThemeResource SolidBackgroundFillColorBase}" />
+                    <SolidColorBrush x:Key="WdSurfaceCardBrush" Color="{ThemeResource CardBackgroundFillColorDefault}" />
+                    <SolidColorBrush x:Key="WdSurfaceRaisedBrush" Color="{ThemeResource LayerFillColorDefault}" />
+                    <SolidColorBrush x:Key="WdBorderBrush" Color="{ThemeResource CardStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="WdBorderStrongBrush" Color="{ThemeResource ControlStrongStrokeColorDefault}" />
+                    <StaticResource x:Key="WdTextPrimaryBrush" ResourceKey="TextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="WdTextSecondaryBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                    <StaticResource x:Key="WdAccentTextBrush" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <SolidColorBrush x:Key="WdBadgeBackgroundBrush" Color="{ThemeResource ControlFillColorSecondary}" />
+                    <StaticResource x:Key="WdMicrophoneLiveBrush" ResourceKey="AccentFillColorDefaultBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="WdSurfaceBaseBrush" Color="{ThemeResource SolidBackgroundFillColorBase}" />
+                    <SolidColorBrush x:Key="WdSurfaceCardBrush" Color="{ThemeResource CardBackgroundFillColorDefault}" />
+                    <SolidColorBrush x:Key="WdSurfaceRaisedBrush" Color="{ThemeResource LayerFillColorDefault}" />
+                    <SolidColorBrush x:Key="WdBorderBrush" Color="{ThemeResource CardStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="WdBorderStrongBrush" Color="{ThemeResource ControlStrongStrokeColorDefault}" />
+                    <StaticResource x:Key="WdTextPrimaryBrush" ResourceKey="TextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="WdTextSecondaryBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                    <StaticResource x:Key="WdAccentTextBrush" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <SolidColorBrush x:Key="WdBadgeBackgroundBrush" Color="{ThemeResource ControlFillColorSecondary}" />
+                    <StaticResource x:Key="WdMicrophoneLiveBrush" ResourceKey="AccentFillColorDefaultBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="WdSurfaceBaseBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WdSurfaceCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WdSurfaceRaisedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WdBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WdBorderStrongBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WdTextPrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WdTextSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WdAccentTextBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="WdBadgeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WdMicrophoneLiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

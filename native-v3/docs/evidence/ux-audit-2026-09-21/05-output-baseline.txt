@@ -1,0 +1,132 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					117 pane ID: SettingsScrollViewer
+						118 text Output ID: SettingsPageTitle
+						119 edit (settable, string) Find a setting ID: SettingsSearchBox
+							120 text Find a setting
+						121 text Search looks only at setting names and descriptions on this device.
+						144 combo box (disabled) After dictation ID: DictationOutputModeBox
+						145 text Save for Copy keeps text in History and the clipboard palette. It changes your clipboard only when you choose Copy.
+						146 text Insertion currently supports classic single-line Windows text fields using your recording shortcut. Other fields, recording from the tray, and Test dictation keep the result for Copy.
+						147 button (disabled) Save output choice ID: SaveDictationOutputButton
+						148 button (disabled) Discard changes ID: DiscardDictationOutputButton
+						149 text Dictation output status ID: DictationOutputStatusText
+						150 text Cleanup and smart spacing
+						151 check box (disabled) Enable application-aware cleanup ID: CleanupEnabledBox
+						152 check box (disabled) Use smart spacing when cleanup is enabled ID: SmartSpacingEnabledBox
+						153 text Smart spacing adjusts spaces at the insertion point. It is kept off in terminals, code editors and excluded applications. These preferences do not change Transcript, History or Copy.
+						154 text These rules apply only when insertion is enabled and the destination is supported. Stored edit instructions are inactive and are not applied to dictation.
+						155 text App rules
+						156 text Use an executable name such as notes.exe. Up to 64 applications. Changes take effect only after Save.
+						157 list (disabled) ID: CleanupRulesList
+						158 button (disabled) Add app rule ID: AddCleanupRuleButton
+						159 button (disabled) Save cleanup preferences ID: SaveCleanupSettingsButton
+						160 button (disabled) Discard unsaved cleanup changes ID: DiscardCleanupDraftButton
+						161 button (disabled) Restore cleanup defaults ID: ResetCleanupDraftButton
+						162 text Cleanup preferences save status ID: CleanupSaveStatusText
+						163 text Grammar for automatic insertion
+						164 check box (disabled) Enable grammar for automatic insertion ID: GrammarEnabledBox
+						165 combo box (disabled) Grammar level ID: GrammarLevelBox
+						166 text Ordered custom words
+						167 text Each row is preserved exactly. Vocabulary replacement values from every profile also contribute to the grammar dictionary.
+						168 list (disabled) ID: GrammarCustomWordsList
+						169 button (disabled) Add custom word ID: AddGrammarWordButton
+						170 button (disabled) Save grammar settings ID: SaveGrammarSettingsButton
+						171 text Grammar settings save status ID: GrammarSaveStatusText
+						172 text Only automatic insertion may be polished. Transcript, History, recovery, and Copy always retain the original.
+						143 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Find a setting
+Search microphone, shortcut, license…
+Search looks only at setting names and descriptions on this device.
+Save for Copy keeps text in History and the clipboard palette. It changes your clipboard only when you choose Copy.
+Insertion currently supports classic single-line Windows text fields using your recording shortcut. Other fields, recording from the tray, and Test dictation keep the result for Copy.
+Save output choice
+Discard changes
+Saved: Save for Copy. The insertion helper is not active.
+Cleanup and smart spacing
+Enable application-aware cleanup
+Use smart spacing when cleanup is enabled
+Smart spacing adjusts spaces at the insertion point. It is kept off in terminals, code editors and excluded applications. These preferences do not change Transcript, History or Copy.
+These rules apply only when insertion is enabled and the destination is supported. Stored edit instructions are inactive and are not applied to dictation.
+App rules
+Use an executable name such as notes.exe. Up to 64 applications. Changes take effect only after Save.
+Add app rule
+Save cleanup preferences
+Discard unsaved cleanup changes
+Restore cleanup defaults
+Saved cleanup preferences are invalid. Cleanup and smart spacing are off. Your saved values are preserved; choose Restore defaults and then Save to replace them.
+Grammar for automatic insertion
+Enable grammar for automatic insertion
+Ordered custom words
+Each row is preserved exactly. Vocabulary replacement values from every profile also contribute to the grammar dictionary.
+Add custom word
+Save grammar settings
+Saved grammar settings or dictionary are invalid. Review the preserved values and choose Save grammar settings.
+Only automatic insertion may be polished. Transcript, History, recovery, and Copy always retain the original.
+```

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_commit": "8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "source_archive": {
+    "url": "https://codeload.github.com/Automattic/harper/zip/8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+    "bytes": 20860635,
+    "sha256": "A2B10A0767B345EB5E8D59196BD0F704A7423B279A83DFF02762D97537CE201E",
+    "git_blob_files_verified": 1658
+  },
+  "toolchain": [
+    {
+      "component": "cargo",
+      "url": "https://static.rust-lang.org/dist/2026-05-28/cargo-1.96.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "a1ba24b0a35d1c3ce86dd24cf8633ad0d0b0eb1e5eaa1d01644417dea28351ee",
+      "archive_bytes": 10182532,
+      "entries": 69,
+      "extracted_bytes": 43221096
+    },
+    {
+      "component": "rustc",
+      "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "cfba935dbd6d0deaf0a02339f9b6c0573b30f41697919ba7532b60ef2e6306b4",
+      "archive_bytes": 71747752,
+      "entries": 85,
+      "extracted_bytes": 443527070
+    }
+  ],
+  "toolchain_selection": "Rust 1.96.0 was stable at the upstream release date. Upstream pins only stable; this is a reconstruction, not proof of the original build toolchain.",
+  "target": "x86_64-pc-windows-msvc",
+  "commands": [
+    "cargo tree -p harper-ls --locked --target x86_64-pc-windows-msvc --edges normal,build --prefix none --format {p}",
+    "cargo metadata --manifest-path harper-ls/Cargo.toml --locked --format-version 1 --filter-platform x86_64-pc-windows-msvc"
+  ],
+  "rooted_tree_packages": 346,
+  "metadata_normal_build_reachable_packages": 577,
+  "metadata_only_excluded_packages": 231,
+  "selection": "Rooted tree identities select inventory packages. Metadata supplies identities and declarations; it does not add workspace-unified packages.",
+  "notice_closure": "pending",
+  "distribution_ready": false
+}

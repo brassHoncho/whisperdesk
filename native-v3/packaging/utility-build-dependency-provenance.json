@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "Unpackaged utility acceptance candidate; not a publish or release audit",
+  "checked_utc_date": "2026-09-21",
+  "build_command": "dotnet build --no-restore -c Release",
+  "installed_sdk": "10.0.401",
+  "parent_manifest": "native-runtime-inputs-20260919.json",
+  "parent_manifest_sha256": "96fb279a1e3d441d7ad7af769a46a35dcb9d5b3a6af1ca8a22d6cc8dd0aac583",
+  "candidate_manifest": "native-runtime-inputs-utility-build.json",
+  "candidate_manifest_sha256": "7ac25b336a869ddd9ce578b5c015e2888b69c6527bff5f9daeaec8a5aa62ab24",
+  "only_changes": ["offline_licensing.dependencies[NSec.Cryptography].bytes", "offline_licensing.dependencies[NSec.Cryptography].sha256"],
+  "dependency": {
+    "id": "NSec.Cryptography",
+    "version": "26.4.0",
+    "official_package_url": "https://api.nuget.org/v3-flatcontainer/nsec.cryptography/26.4.0/nsec.cryptography.26.4.0.nupkg",
+    "package_bytes": 175063,
+    "package_sha512_base64": "GAXke6qdpurIc7jo4RskdMO9r3vcqW2Q0ZxAdh8PqxeV4IoSb29y3HzmvKEG1+OhrM81PGSNTQ3xM8R6ALMz4Q==",
+    "verification": "Streamed official HTTPS package hash equals both local offline-feed and cached nupkg hashes; zip entry, extracted package asset and candidate App DLL have identical SHA-256 and length.",
+    "resolved_asset": "lib/net9.0/NSec.Cryptography.dll",
+    "asset_bytes": 111104,
+    "asset_sha256": "e13a3f375f153c48a8220c29dd83827462a80099537c9e43b10d9aaad2176d6b",
+    "restore_metadata_content_hash": "0vsCtY5f+YgQROiWNqzgWp+l2pddfk9FkWoGV/bEo0MuEYPKlJWuoA8aOfO6qp3f+EnObKE3zSJhn1PspJeJVg==",
+    "metadata_note": "Restore metadata differs from the full signed archive SHA-512; the independent official archive comparison above is the provenance check, not an assumption that these hashes are equivalent."
+  },
+  "preserved": "Original ReadyToRun manifest, all 24 speech payloads, component provenance, libsodium identity, notices, and runtime verification rules remain unchanged. The existing release auditor's ReadyToRun exception is not widened."
+}

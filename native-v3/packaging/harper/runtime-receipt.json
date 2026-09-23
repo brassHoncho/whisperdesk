@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "receipt_revision": 1,
+  "artifact": "harper-ls",
+  "version": "2.6.0",
+  "executable": {
+    "name": "harper-ls.exe",
+    "bytes": 58918400,
+    "sha256": "2757AFD872A1572962659AAB2762CC55FB075DDE97D5FC59960111D01F1D2038"
+  },
+  "license": {
+    "name": "harper-ls-LICENSE.txt",
+    "bytes": 11343,
+    "sha256": "516659B5EBCA507444FA0FC6ED97A01863CE081C2A04771C6F0CD7BEFCEF1008"
+  },
+  "upstream_release_url": "https://github.com/Automattic/harper/releases/download/v2.6.0/harper-ls-x86_64-pc-windows-msvc.zip",
+  "source_artifact_archive": "Official Harper v2.6.0 Windows release, independently compared on 2026-09-21",
+  "archive_bytes": 13288768,
+  "archive_sha256": "96AF238C3DE2A53A2BCE08DDB56EEEF8E56FA39AD510C728DB791904C672A3D2",
+  "source_commit": "8d78fe55ba2bdc0349b75418d307cb3a35e474ed",
+  "notice_closure": "pending",
+  "distribution_ready": false,
+  "limitations": "Official artifact identity only; reproducible source-to-binary linkage, transitive crate notices and embedded-data provenance remain unverified."
+}

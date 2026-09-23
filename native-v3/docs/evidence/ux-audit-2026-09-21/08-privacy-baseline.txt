@@ -1,0 +1,157 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					185 pane Privacy settings ID: PrivacyScrollViewer
+						186 text Privacy ID: PrivacyPageHeading
+						187 text Audio and transcripts are processed and stored locally with the configured local provider. WhisperDesk does not silently upload or fall back to cloud processing.
+						188 text Wake-word support: pending validation. No always-listening wake-word component is active in this preview.
+						189 text Microphone permission is requested by Windows. WhisperDesk reports permission errors and does not change system privacy settings.
+						190 text Cached privacy status
+						191 text Cached settings intent and the latest recorder snapshot. This is not a device or network monitor.
+						192 list ID: PrivacyStatusList
+							193 list item Configuration snapshot contains an existing or pending configuration. Persistence and active use are not established.
+								194 text Configuration snapshot contains an existing or pending configuration. Persistence and active use are not established.
+							195 list item Configured provider intent: NeMo native.
+								196 text Configured provider intent: NeMo native.
+							197 list item Configured runtime intent: built-in CPU package.
+								198 text Configured runtime intent: built-in CPU package.
+							199 list item Configured model intent: pinned Nemotron selection.
+								200 text Configured model intent: pinned Nemotron selection.
+							201 list item Requested processing: CPU. Actual backend: unavailable.
+								202 text Requested processing: CPU. Actual backend: unavailable.
+							203 list item Last completed bundle inspection: built-in CPU package available.
+								204 text Last completed bundle inspection: built-in CPU package available.
+							205 list item Latest recorder lifecycle: error.
+								206 text Latest recorder lifecycle: error.
+							207 list item Recorder capture signal: unavailable.
+								208 text Recorder capture signal: unavailable.
+							209 list item Independent microphone observation: unavailable. Recorder state does not prove the microphone is off.
+								210 text Independent microphone observation: unavailable. Recorder state does not prove the microphone is off.
+							211 list item Active model: unavailable. A model choice does not prove which model is running.
+								212 text Active model: unavailable. A model choice does not prove which model is running.
+							213 list item Actual backend: unavailable.
+								214 text Actual backend: unavailable.
+							215 list item Recording policy: local processing only. Explicit model downloads contact Hugging Face/CDN. Network activity is not measured.
+								216 text Recording policy: local processing only. Explicit model downloads contact Hugging Face/CDN. Network activity is not measured.
+							217 list item Latest recorder snapshot reports a recording identity. This is not a retained-audio inventory.
+								218 text Latest recorder snapshot reports a recording identity. This is not a retained-audio inventory.
+						219 text Safe diagnostic export
+						220 text Create a bounded local file from the cached status above. The operation creates a local file; it does not send it to support.
+						221 text The Windows folder picker temporarily owns this window. Dismiss the picker to return to recording controls.
+						222 text You can return to Privacy to finish or cancel this export.
+						223 button Create safe diagnostic file ID: CreateDiagnosticButton
+						224 button (disabled) Cancel ID: DiagnosticCancelButton
+						225 text Safe diagnostic export status ID: DiagnosticStatusText
+						226 text Transcript history
+						227 text History is kept forever unless you delete it. This cleanup runs once; future history will continue to be kept.
+						228 radio button (selectable, disabled) Keep all history ID: KeepAllHistoryRadio
+						229 radio button (selectable, disabled) Review history older than… ID: ReviewOlderHistoryRadio
+						230 edit (disabled, settable, string) Age in whole elapsed 24-hour days ID: RetentionDaysBox
+							231 text Whole elapsed 24-hour days (1–36,500)
+						232 text Choose a whole number from 1 through 36,500. The exact UTC cutoff and complete count appear before any deletion.
+						233 button (disabled) Preview cleanup ID: PreviewRetentionButton
+						234 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+					239 text History cleanup status ID: RetentionCleanupStatus
+					240 text ID: RetentionRefreshErrorText
+					241 button (disabled) Cancel history cleanup ID: CancelRetentionButton
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Audio and transcripts are processed and stored locally with the configured local provider. WhisperDesk does not silently upload or fall back to cloud processing.
+Wake-word support: pending validation. No always-listening wake-word component is active in this preview.
+Microphone permission is requested by Windows. WhisperDesk reports permission errors and does not change system privacy settings.
+Cached privacy status
+Cached settings intent and the latest recorder snapshot. This is not a device or network monitor.
+Configuration snapshot contains an existing or pending configuration. Persistence and active use are not established.
+Configured provider intent: NeMo native.
+Configured runtime intent: built-in CPU package.
+Configured model intent: pinned Nemotron selection.
+Requested processing: CPU. Actual backend: unavailable.
+Last completed bundle inspection: built-in CPU package available.
+Latest recorder lifecycle: error.
+Recorder capture signal: unavailable.
+Independent microphone observation: unavailable. Recorder state does not prove the microphone is off.
+Active model: unavailable. A model choice does not prove which model is running.
+Actual backend: unavailable.
+Recording policy: local processing only. Explicit model downloads contact Hugging Face/CDN. Network activity is not measured.
+Latest recorder snapshot reports a recording identity. This is not a retained-audio inventory.
+Safe diagnostic export
+Create a bounded local file from the cached status above. The operation creates a local file; it does not send it to support.
+The Windows folder picker temporarily owns this window. Dismiss the picker to return to recording controls.
+You can return to Privacy to finish or cancel this export.
+Create safe diagnostic file
+Cancel
+No safe diagnostic export is active.
+Transcript history
+History is kept forever unless you delete it. This cleanup runs once; future history will continue to be kept.
+Keep all history
+Review history older than…
+Whole elapsed 24-hour days (1–36,500)
+Enter a whole number
+Choose a whole number from 1 through 36,500. The exact UTC cutoff and complete count appear before any deletion.
+Preview cleanup
+History cleanup status
+Cancel cleanup
+```

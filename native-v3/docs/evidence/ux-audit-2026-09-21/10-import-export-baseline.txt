@@ -1,0 +1,93 @@
+Window: "WhisperDesk Settings", App: WhisperDesk.App.exe.
+	0 window WhisperDesk Settings Secondary Actions: Raise
+		1 pane Non Client Input Sink Window
+		2 pane AppWindow Custom Title Bar
+			3 button Minimize ID: Minimize
+			4 button Maximize ID: Maximize
+			5 button Close ID: Close
+		6 pane
+			7 pane
+				8 title bar WhisperDesk Settings ID: AppTitleBar
+					9 image
+					10 text WhisperDesk Settings ID: PART_TitleText
+				11 custom ID: Nav
+					12 button Close Navigation ID: TogglePaneButton
+						13 text ID: PaneTitleTextBlock
+					14 window Secondary Actions: Raise ID: PaneRoot
+						15 pane ID: MenuItemsScrollViewer
+							16 group ID: MenuItemsHost
+								17 list item (selectable) Audio
+								18 list item (selectable) Speech models
+								19 list item (selectable) Shortcuts
+								20 list item (selectable) Output
+								21 list item (selectable) Appearance
+								22 list item (selectable) Advanced
+								23 list item (selectable, disabled) Vocabulary
+								24 list item (selectable) Snippets
+								25 list item (selectable) History & recovery
+								26 list item (selectable) Privacy
+								27 list item (selectable) Import & export
+								28 list item (selectable) Setup help
+						29 text Closing this window keeps WhisperDesk in the tray.
+						30 button Exit WhisperDesk and stop recording
+						31 pane ID: FooterItemsScrollViewer
+							32 group ID: FooterMenuItemsHost
+					250 pane
+						251 text Import & export
+						252 text Bring over selected data from the old WhisperDesk, or export a private JSON copy of your native data. Nothing is uploaded.
+						253 check box Import transcript history ID: TransferHistoryBox
+						254 check box Import vocabulary ID: TransferVocabularyBox
+						255 check box Import snippets ID: TransferSnippetsBox
+						256 check box Import compatible legacy preferences Description: Compatible values are reviewed individually and reconciled before controls are restored. ID: TransferSettingsBox
+						257 check box Import saved legacy license Description: The license code is never displayed and remains unchecked unless explicitly selected. ID: TransferLicenseBox
+						258 button (disabled) Import from the old app… ID: ImportDataButton
+						259 button (disabled) Export to a folder… ID: ExportDataButton
+						260 button (disabled) Cancel transfer ID: CancelDataButton
+						261 button (disabled) Reload affected imported state ID: RetryLegacyReconciliationButton
+						262 text ID: DataTransferStatus
+						263 text Import uses a private snapshot and leaves the original unchanged. Compatible preferences and saved license are reviewed as separate typed items; unsupported privacy, provider/model, microphone, paths, integrations, cloud consent, and recording controls remain in the legacy backup. Imported state is reloaded before writes and recording are restored. Exported JSON contains your selected text, so store it privately. Native JSON restore is not yet supported.
+						264 scroll bar (settable, float) Vertical Value: 0 ID: VerticalScrollBar
+		71 title bar (settable, string) Value: WhisperDesk Settings
+			72 menu bar System ID: MenuBar
+				73 menu item System
+			74 button Minimize
+			75 button Maximize
+			76 button Close
+
+Document text: ```
+
+Audio
+
+Speech models
+
+Shortcuts
+
+Output
+
+Appearance
+
+Advanced
+
+Vocabulary
+
+Snippets
+
+History & recovery
+
+Privacy
+
+Import & export
+
+Setup help
+Closing this window keeps WhisperDesk in the tray.
+Exit WhisperDesk
+Bring over selected data from the old WhisperDesk, or export a private JSON copy of your native data. Nothing is uploaded.
+Transcript history
+Compatible legacy preferences
+Saved license (separate)
+Import from the old app…
+Export to a folder…
+Cancel transfer
+Reload affected imported state
+Import uses a private snapshot and leaves the original unchanged. Compatible preferences and saved license are reviewed as separate typed items; unsupported privacy, provider/model, microphone, paths, integrations, cloud consent, and recording controls remain in the legacy backup. Imported state is reloaded before writes and recording are restored. Exported JSON contains your selected text, so store it privately. Native JSON restore is not yet supported.
+```

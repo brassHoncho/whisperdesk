@@ -1,0 +1,14 @@
+{
+  "dictionary": {
+    "customWords": ["Flumox", "GitHub", "github"],
+    "profiles": [
+      { "replacements": { "github": "GitHub", "pytorch": "PyTorch" } },
+      { "replacements": { "gonna": "going to" } }
+    ],
+    "expectedWords": ["Flumox", "GitHub", "PyTorch", "going", "to"]
+  },
+  "edits": {
+    "input": "i has went",
+    "expected": "I have gone"
+  }
+}
