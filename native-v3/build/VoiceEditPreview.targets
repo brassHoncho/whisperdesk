@@ -1,10 +1,19 @@
 <Project>
   <!-- Only this App compiles the prepared machine-specific descriptor. Core stays portable. -->
+  <PropertyGroup Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == ''">
+    <WhisperDeskVoiceEditTargetEngineeringPreview>false</WhisperDeskVoiceEditTargetEngineeringPreview>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(WhisperDeskVoiceEditEngineeringPreview)' == 'true'">
     <DefineConstants>$(DefineConstants);WHISPERDESK_VOICE_EDIT_ENGINEERING_PREVIEW</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);WHISPERDESK_VOICE_EDIT_TARGET_ENGINEERING_PREVIEW</DefineConstants>
+  </PropertyGroup>
   <ItemGroup Condition="'$(WhisperDeskVoiceEditEngineeringPreview)' == 'true'">
     <Compile Include="$(WhisperDeskVoiceEditDescriptor)" Link="Generated/LocalEditPreviewBuild.g.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true'">
+    <Compile Include="$(WhisperDeskVoiceEditTargetDescriptor)" Link="Generated/VoiceEditTargetBuild.g.cs" />
   </ItemGroup>
   <Target Name="ValidateWhisperDeskVoiceEditPreview" BeforeTargets="PrepareForBuild;CoreCompile">
     <Error Condition="$([System.String]::Copy('$(DefineConstants)').Contains('WHISPERDESK_VOICE_EDIT_ENGINEERING_PREVIEW')) and '$(WhisperDeskVoiceEditEngineeringPreview)' != 'true'" Text="Use the explicit WhisperDeskVoiceEditEngineeringPreview property and prepared descriptor." />
@@ -17,5 +26,16 @@
       <Output TaskParameter="Items" ItemName="_VoiceEditDescriptorHash" />
     </GetFileHash>
     <Error Condition="'$(WhisperDeskVoiceEditEngineeringPreview)' == 'true' and '%(_VoiceEditDescriptorHash.FileHash)' != '$(WhisperDeskVoiceEditDescriptorSha256)'" Text="The Voice Edit descriptor source does not match its recorded hash." />
+    <Error Condition="$([System.String]::Copy('$(DefineConstants)').Contains('WHISPERDESK_VOICE_EDIT_TARGET_ENGINEERING_PREVIEW')) and '$(WhisperDeskVoiceEditTargetEngineeringPreview)' != 'true'" Text="Use the explicit target engineering preview property and prepared target descriptor." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(WhisperDeskVoiceEditTargetEngineeringPreview)', '^(true|false)$'))" Text="WhisperDeskVoiceEditTargetEngineeringPreview must be true or false." />
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true' and '$(WhisperDeskVoiceEditEngineeringPreview)' != 'true'" Text="The Voice Edit target requires the parent Voice Edit engineering preview capability." />
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true' and '$(WindowsPackageType)' != 'None'" Text="The Voice Edit target engineering preview must be unpackaged." />
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' != 'true' and ('$(WhisperDeskVoiceEditTargetDescriptor)' != '' or '$(WhisperDeskVoiceEditTargetDescriptorSha256)' != '')" Text="A target descriptor requires the explicit target engineering preview capability." />
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true' and ('$(WhisperDeskVoiceEditTargetDescriptor)' == '' or !$([System.IO.Path]::IsPathFullyQualified('$(WhisperDeskVoiceEditTargetDescriptor)')) or !Exists('$(WhisperDeskVoiceEditTargetDescriptor)'))" Text="The target preview requires an absolute prepared descriptor source path." />
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(WhisperDeskVoiceEditTargetDescriptorSha256)', '^[0-9a-fA-F]{64}$'))" Text="The target preview requires the independently recorded descriptor SHA-256." />
+    <GetFileHash Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true'" Files="$(WhisperDeskVoiceEditTargetDescriptor)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_VoiceEditTargetDescriptorHash" />
+    </GetFileHash>
+    <Error Condition="'$(WhisperDeskVoiceEditTargetEngineeringPreview)' == 'true' and '%(_VoiceEditTargetDescriptorHash.FileHash)' != '$(WhisperDeskVoiceEditTargetDescriptorSha256)'" Text="The target descriptor source does not match its recorded hash." />
   </Target>
 </Project>

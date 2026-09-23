@@ -98,7 +98,11 @@ public sealed partial class MainPage
                 return Task.FromResult(new VoiceEditPreviewFlow(
                     composition.Provider,
                     composition.Model,
-                    composition));
+                    composition
+#if WHISPERDESK_VOICE_EDIT_TARGET_ENGINEERING_PREVIEW
+                    , CreateVoiceEditTargetAsync
+#endif
+                    ));
             });
             owner.Flow = await owner.SetupTask;
             if (_terminal || owner.IsClosing || !ReferenceEquals(_voiceEditPreviewOwner, owner))
@@ -194,6 +198,29 @@ public sealed partial class MainPage
             TextWrapping = TextWrapping.Wrap,
             Foreground = new SolidColorBrush(Color.FromArgb(0xff, 0xf2, 0xb6, 0x57))
         });
+#if WHISPERDESK_VOICE_EDIT_TARGET_ENGINEERING_PREVIEW
+        source.IsReadOnly = true;
+        source.Header = "Captured selection";
+        source.PlaceholderText = "Start the temporary editor, select text there, then capture it here.";
+        status.Text = "Start the temporary editor to begin. Closing this preview also closes that editor; copy any text you want to keep first.";
+        var targetActions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        owner.StartTargetButton = new Button { Content = "Start temporary editor", Tag = owner };
+        owner.CaptureButton = new Button { Content = "Capture selection", Tag = owner, IsEnabled = false };
+        owner.ApplyButton = new Button { Content = "Apply once", Tag = owner, IsEnabled = false };
+        owner.UndoButton = new Button { Content = "Undo once", Tag = owner, IsEnabled = false };
+        owner.StartTargetButton.Click += VoiceEditTargetStart_Click;
+        owner.CaptureButton.Click += VoiceEditTargetCapture_Click;
+        owner.ApplyButton.Click += VoiceEditTargetApply_Click;
+        owner.UndoButton.Click += VoiceEditTargetUndo_Click;
+        targetActions.Children.Add(owner.StartTargetButton);
+        targetActions.Children.Add(owner.CaptureButton);
+        content.Children.Add(targetActions);
+        content.Children.Add(new TextBlock { Text = "Apply replaces only the captured selection in this temporary editor. Capture selection starts a new edit and discards the previous Undo.", TextWrapping = TextWrapping.Wrap });
+        var targetEdits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        targetEdits.Children.Add(owner.ApplyButton);
+        targetEdits.Children.Add(owner.UndoButton);
+        content.Children.Add(targetEdits);
+#endif
         content.Children.Add(source);
         content.Children.Add(instruction);
         content.Children.Add(actions);
@@ -264,7 +291,9 @@ public sealed partial class MainPage
         {
             owner.Identity = display.Identity;
             owner.Candidate.Text = display.Candidate;
-            owner.StatusText.Text = "Preview ready. Select Copy preview to use it.";
+            owner.StatusText.Text = owner.Flow.HasTargetCapability
+                ? "Preview ready. Apply once replaces the captured selection, or use Copy preview."
+                : "Preview ready. Select Copy preview to use it.";
         }
         else if (outcome == VoiceEditPreviewGenerateOutcome.Failed &&
                  owner.Flow.Snapshot.FailureReason == VoiceEditPreviewFailureReason.InvalidInput)
@@ -293,17 +322,20 @@ public sealed partial class MainPage
         RefreshVoiceEditPreviewDialog(owner);
     }
 
-    private void VoiceEditPreviewCancel_Click(object sender, RoutedEventArgs e)
+    private async void VoiceEditPreviewCancel_Click(object sender, RoutedEventArgs e)
     {
         using var work = _lifetime.Enter();
         if (work is null || (sender as FrameworkElement)?.Tag is not VoiceEditPreviewDialogOwner owner ||
             !VoiceEditPreviewOwnerIsCurrent(owner) || owner.Flow is null) return;
         using var dialogWork = owner.Reservation.Operations.Enter();
         if (dialogWork is null) return;
+        if (owner.Flow.IsTargetPending) return;
         var pending = owner.Flow.IsGenerationPending;
         owner.Flow.Cancel();
         ClearVoiceEditPreviewText(owner);
-        owner.StatusText!.Text = pending ? "Cancelling local preview…" : "Cleared. No text was copied.";
+        owner.StatusText!.Text = pending ? "Cancelling local preview…" : "Preview cleared.";
+        RefreshVoiceEditPreviewDialog(owner);
+        await owner.Flow.TargetOperationCompletion;
         RefreshVoiceEditPreviewDialog(owner);
     }
 
@@ -334,6 +366,89 @@ public sealed partial class MainPage
             };
     }
 
+#if WHISPERDESK_VOICE_EDIT_TARGET_ENGINEERING_PREVIEW
+    private static async Task<IVoiceEditPreviewTarget> CreateVoiceEditTargetAsync()
+    {
+        var artifacts = await VoiceEditTargetBuild.OpenAsync();
+        try { return new VoiceEditPreviewTarget(artifacts, await VoiceEditTargetClient.StartAsync(artifacts)); }
+        catch { artifacts.Dispose(); throw; }
+    }
+#endif
+
+    private async void VoiceEditTargetStart_Click(object sender, RoutedEventArgs e) =>
+        await RunVoiceEditTargetActionAsync(sender, "start");
+    private async void VoiceEditTargetCapture_Click(object sender, RoutedEventArgs e) =>
+        await RunVoiceEditTargetActionAsync(sender, "capture");
+    private async void VoiceEditTargetApply_Click(object sender, RoutedEventArgs e) =>
+        await RunVoiceEditTargetActionAsync(sender, "apply");
+    private async void VoiceEditTargetUndo_Click(object sender, RoutedEventArgs e) =>
+        await RunVoiceEditTargetActionAsync(sender, "undo");
+
+    private async Task RunVoiceEditTargetActionAsync(object sender, string action)
+    {
+        using var work = _lifetime.Enter();
+        if (work is null || (sender as FrameworkElement)?.Tag is not VoiceEditPreviewDialogOwner owner ||
+            !VoiceEditPreviewOwnerIsCurrent(owner) || owner.Flow is not { } flow || flow.IsTargetPending) return;
+        using var dialogWork = owner.Reservation.Operations.Enter();
+        if (dialogWork is null) return;
+
+        var operation = action switch
+        {
+            "start" => flow.StartTargetAsync(),
+            "capture" => flow.CaptureSelectionAsync(),
+            "apply" when owner.Identity is not null => flow.ApplyAsync(owner.Identity),
+            "undo" => flow.UndoAsync(),
+            _ => Task.FromResult(VoiceEditTargetOutcome.Stale)
+        };
+        if (action == "capture")
+        {
+            owner.SuppressTextEvents = true;
+            try { owner.Source!.Text = ""; owner.Candidate!.Text = ""; }
+            finally { owner.SuppressTextEvents = false; }
+            owner.Identity = null;
+        }
+        owner.StatusText!.Text = action switch
+        {
+            "start" => "Starting the temporary editor.", "capture" => "Capturing the selected text.",
+            "apply" => "Applying the preview once.", _ => "Undoing the last applied edit once."
+        };
+        RefreshVoiceEditPreviewDialog(owner);
+        var outcome = await operation;
+        if (!VoiceEditPreviewOwnerIsCurrent(owner)) return;
+        if (action == "capture" && outcome == VoiceEditTargetOutcome.Captured)
+        {
+            owner.SuppressTextEvents = true;
+            try { owner.Source!.Text = flow.SelectedSource ?? ""; }
+            finally { owner.SuppressTextEvents = false; }
+        }
+        owner.StatusText.Text = outcome switch
+        {
+            VoiceEditTargetOutcome.Captured => "Selection captured. Enter an instruction and generate a preview.",
+            VoiceEditTargetOutcome.Applied => "Preview applied once. Undo once is available while the editor remains unchanged.",
+            VoiceEditTargetOutcome.Undone => "Original selection restored. Capture a selection to start another edit.",
+            VoiceEditTargetOutcome.NoSelection => "Select text in the temporary editor, then choose Capture selection.",
+            VoiceEditTargetOutcome.Stale => "The selection or edit is no longer current. Capture a fresh selection.",
+            VoiceEditTargetOutcome.Limit => "The selected text or replacement exceeds the supported limit.",
+            VoiceEditTargetOutcome.Invalid => "This text or selection cannot be edited. Capture a fresh selection.",
+            VoiceEditTargetOutcome.OutcomeUnknown => "The editor did not confirm the result. Inspect its text before doing anything else. This edit will not be retried. Copy preview remains available.",
+            VoiceEditTargetOutcome.Revoked when action == "start" => "Temporary editor ready. Type or paste disposable text there, select a passage, then choose Capture selection here.",
+            _ => "The temporary editor is unavailable. Copy any text you need before closing this preview."
+        };
+        RefreshVoiceEditPreviewDialog(owner);
+        if (action == "start" && outcome == VoiceEditTargetOutcome.Revoked)
+            _ = WatchVoiceEditTargetExitAsync(owner, flow);
+    }
+
+    private async Task WatchVoiceEditTargetExitAsync(VoiceEditPreviewDialogOwner owner, VoiceEditPreviewFlow flow)
+    {
+        try { await flow.TargetExited; }
+        catch { }
+        if (!VoiceEditPreviewOwnerIsCurrent(owner)) return;
+        if (flow.LastTargetOutcome != VoiceEditTargetOutcome.OutcomeUnknown && !flow.IsTargetPending)
+            owner.StatusText!.Text = "The temporary editor closed. Copy preview remains available. Close and reopen this preview to start a new editor.";
+        RefreshVoiceEditPreviewDialog(owner);
+    }
+
     private void VoiceEditPreviewDialog_Closing(ContentDialog sender, ContentDialogClosingEventArgs args)
     {
         using var work = _lifetime.Enter();
@@ -352,8 +467,13 @@ public sealed partial class MainPage
         owner.GenerateButton!.IsEnabled = owner.Flow.CanGenerate(
             owner.Source!.Text,
             owner.Instruction!.Text);
-        owner.CancelButton!.IsEnabled = true;
+        owner.CancelButton!.IsEnabled = !owner.Flow.IsTargetPending;
+        owner.Instruction!.IsEnabled = !owner.Flow.IsTargetPending;
         owner.CopyButton!.IsEnabled = !pending && owner.Identity is not null;
+        if (owner.StartTargetButton is not null) owner.StartTargetButton.IsEnabled = owner.Flow.CanStartTarget;
+        if (owner.CaptureButton is not null) owner.CaptureButton.IsEnabled = owner.Flow.CanCaptureSelection;
+        if (owner.ApplyButton is not null) owner.ApplyButton.IsEnabled = owner.Flow.CanApply(owner.Identity);
+        if (owner.UndoButton is not null) owner.UndoButton.IsEnabled = owner.Flow.CanUndo;
     }
 
     private void ClearVoiceEditPreviewText(VoiceEditPreviewDialogOwner owner)
@@ -412,6 +532,10 @@ public sealed partial class MainPage
             VoiceEditPreviewCancel_Click,
             VoiceEditPreviewCopy_Click,
             VoiceEditPreviewDialog_Closing);
+        if (owner.StartTargetButton is not null) owner.StartTargetButton.Click -= VoiceEditTargetStart_Click;
+        if (owner.CaptureButton is not null) owner.CaptureButton.Click -= VoiceEditTargetCapture_Click;
+        if (owner.ApplyButton is not null) owner.ApplyButton.Click -= VoiceEditTargetApply_Click;
+        if (owner.UndoButton is not null) owner.UndoButton.Click -= VoiceEditTargetUndo_Click;
         if (ReferenceEquals(_ownedDialog, owner.Dialog)) _ownedDialog = null;
         _voiceEditPreviewOwner = null;
         owner.ClearReferences();
@@ -435,6 +559,10 @@ public sealed partial class MainPage
         internal Button? GenerateButton { get; private set; }
         internal Button? CancelButton { get; private set; }
         internal Button? CopyButton { get; private set; }
+        internal Button? StartTargetButton { get; set; }
+        internal Button? CaptureButton { get; set; }
+        internal Button? ApplyButton { get; set; }
+        internal Button? UndoButton { get; set; }
         internal TextBlock? StatusText { get; private set; }
         internal VoiceEditPreviewFlow? Flow { get; set; }
         internal VoiceEditPreviewIdentity? Identity { get; set; }
@@ -489,6 +617,7 @@ public sealed partial class MainPage
             GenerateButton = null;
             CancelButton = null;
             CopyButton = null;
+            StartTargetButton = CaptureButton = ApplyButton = UndoButton = null;
             StatusText = null;
             Flow = null;
             Identity = null;

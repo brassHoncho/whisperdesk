@@ -22,6 +22,7 @@
   <ItemGroup>
     <Compile Include="../../src/WhisperDesk.App/RetentionCleanupFlow.cs" Link="RetentionCleanupFlow.cs" />
     <Compile Include="../../src/WhisperDesk.App/VoiceEditPreviewFlow.cs" Link="VoiceEditPreviewFlow.cs" />
+    <Compile Include="../../src/WhisperDesk.App/VoiceEditPreviewTargetFlow.cs" Link="VoiceEditPreviewTargetFlow.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../fixtures/speech-wire.json" Link="speech-wire.json" CopyToOutputDirectory="PreserveNewest" />

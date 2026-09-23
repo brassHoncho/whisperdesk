@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "llama-5266f24-cpu-static",
+  "sourceCommit": "5266f24da75dc449bd56cbed7addb9c8e4a6a73e",
+  "sourceRepository": "https://github.com/ggml-org/llama.cpp.git",
+  "retrievedDate": "2026-09-20",
+  "scope": "Pinned llama.cpp/ggml, selected common Jinja/JSON and inline attributions for the static CPU local-edit helper. Excludes model weights and Microsoft toolchain licensing; no product-wide release clearance.",
+  "files": {
+    "LLAMA-MIT.txt": {
+      "sourcePath": "LICENSE",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/blob/5266f24da75dc449bd56cbed7addb9c8e4a6a73e/LICENSE",
+      "bytes": 1099,
+      "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+      "transformation": "none"
+    },
+    "LLAMA-AUTHORS.txt": {
+      "sourcePath": "AUTHORS",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/blob/5266f24da75dc449bd56cbed7addb9c8e4a6a73e/AUTHORS",
+      "bytes": 91307,
+      "sha256": "958eac0af29bdd8dc4976930e5c239d69d66d3dca9b943ea91b6094c5c13e046",
+      "transformation": "none"
+    },
+    "JSON-HPP-MIT.txt": {
+      "sourcePath": "licenses/LICENSE-jsonhpp",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/blob/5266f24da75dc449bd56cbed7addb9c8e4a6a73e/licenses/LICENSE-jsonhpp",
+      "bytes": 1096,
+      "sha256": "61e08da79c44061654015ce6b0c4061c23ee1dd18237fbf09e9bfda3c0ea2831",
+      "transformation": "none"
+    },
+    "INLINE-ATTRIBUTIONS.txt": {
+      "bytes": 1631,
+      "sha256": "2482bcb0176798e827400109178dd344ab17deef6aafb902e8fe02ced7709747",
+      "transformation": "verbatim attribution excerpts with source labels and scope note",
+      "excerpts": [
+        {
+          "sourcePath": "vendor/nlohmann/json.hpp",
+          "sourceSha256": "5f09d1eebe9b3557f21df155869af13bcde79b74a0748f82ca946e8cc088aaa0",
+          "startLine": 340,
+          "endLine": 342
+        },
+        {
+          "sourcePath": "vendor/nlohmann/json.hpp",
+          "sourceSha256": "5f09d1eebe9b3557f21df155869af13bcde79b74a0748f82ca946e8cc088aaa0",
+          "startLine": 3189,
+          "endLine": 3191
+        },
+        {
+          "sourcePath": "vendor/nlohmann/json.hpp",
+          "sourceSha256": "5f09d1eebe9b3557f21df155869af13bcde79b74a0748f82ca946e8cc088aaa0",
+          "startLine": 3224,
+          "endLine": 3225
+        },
+        {
+          "sourcePath": "vendor/nlohmann/json.hpp",
+          "sourceSha256": "5f09d1eebe9b3557f21df155869af13bcde79b74a0748f82ca946e8cc088aaa0",
+          "startLine": 17600,
+          "endLine": 17602
+        },
+        {
+          "sourcePath": "vendor/nlohmann/json.hpp",
+          "sourceSha256": "5f09d1eebe9b3557f21df155869af13bcde79b74a0748f82ca946e8cc088aaa0",
+          "startLine": 17625,
+          "endLine": 17627
+        },
+        {
+          "sourcePath": "ggml/src/ggml-cpu/ops.cpp",
+          "sourceSha256": "e9d5fc74be2a250894c603e1b982dfb016fc9972ac296ac063db06f974d82321",
+          "startLine": 5956,
+          "endLine": 5957
+        }
+      ]
+    },
+    "ABSEIL-APACHE-2.0.txt": {
+      "sourceUrl": "https://raw.githubusercontent.com/abseil/abseil-cpp/10cb35e459f5ecca5b2ff107635da0bfa41011b4/LICENSE",
+      "bytes": 11361,
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "transformation": "none"
+    }
+  }
+}

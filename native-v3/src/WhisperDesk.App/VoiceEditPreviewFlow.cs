@@ -17,7 +17,7 @@ internal sealed record VoiceEditPreviewGeneration(
     long PresentationGeneration,
     Task<VoiceEditPreviewGenerateOutcome> Completion);
 
-internal sealed class VoiceEditPreviewFlow
+internal sealed partial class VoiceEditPreviewFlow
 {
     private readonly object _gate = new();
     private readonly VoiceEditPreviewSession _session;
@@ -31,12 +31,14 @@ internal sealed class VoiceEditPreviewFlow
     internal VoiceEditPreviewFlow(
         ILocalEditProvider provider,
         LocalEditModelSpec model,
-        IAsyncDisposable composition)
+        IAsyncDisposable composition,
+        Func<Task<IVoiceEditPreviewTarget>>? targetFactory = null)
     {
         _session = new VoiceEditPreviewSession(
             provider ?? throw new ArgumentNullException(nameof(provider)),
             model ?? throw new ArgumentNullException(nameof(model)));
         _composition = composition ?? throw new ArgumentNullException(nameof(composition));
+        _targetFactory = targetFactory;
     }
 
     internal VoiceEditPreviewSnapshot Snapshot => _session.Snapshot;
@@ -49,7 +51,8 @@ internal sealed class VoiceEditPreviewFlow
     internal bool CanGenerate(string? source, string? instruction)
     {
         if (string.IsNullOrEmpty(source) || string.IsNullOrWhiteSpace(instruction)) return false;
-        lock (_gate) return !_closed && _generationTask is null;
+        lock (_gate) return !_closed && _generationTask is null && _targetTask is null &&
+            (_targetFactory is null || (_target?.IsAvailable == true && _selection?.Text == source));
     }
 
     internal bool TryGetDisplay(out VoiceEditPreviewDisplay display)
@@ -129,6 +132,13 @@ internal sealed class VoiceEditPreviewFlow
                     Task.FromResult(VoiceEditPreviewGenerateOutcome.RejectedBusy));
                 return false;
             }
+            if (_targetTask is not null || (_targetFactory is not null &&
+                (_target?.IsAvailable != true || _selection is null || _selection.Text != source)))
+            {
+                generation = new VoiceEditPreviewGeneration(_presentationGeneration,
+                    Task.FromResult(VoiceEditPreviewGenerateOutcome.RejectedBusy));
+                return false;
+            }
 
             _display = null;
             presentationGeneration = checked(++_presentationGeneration);
@@ -147,7 +157,11 @@ internal sealed class VoiceEditPreviewFlow
 
     internal void InvalidateInput() => RevokeCurrent();
 
-    internal void Cancel() => RevokeCurrent();
+    internal void Cancel()
+    {
+        RevokeCurrent();
+        _ = RevokeTargetAsync();
+    }
 
     internal bool TryCopy(VoiceEditPreviewIdentity identity, Action<string> sink)
     {
@@ -188,7 +202,7 @@ internal sealed class VoiceEditPreviewFlow
         catch (Exception error) { sessionClose = Task.FromException(error); }
         try { compositionDispose = _composition.DisposeAsync().AsTask(); }
         catch (Exception error) { compositionDispose = Task.FromException(error); }
-        _ = CompleteCloseAsync(completion, sessionClose, compositionDispose, generation);
+        _ = CompleteCloseAsync(completion, sessionClose, Task.WhenAll(compositionDispose, CloseTargetAsync()), generation);
         return result;
     }
 
